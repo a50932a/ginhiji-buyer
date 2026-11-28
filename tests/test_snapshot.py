@@ -44,6 +44,12 @@ def test_published_snapshot_matches_the_allowlist():
     HEINEKORO4_GROUP = "01a208722e4170febc1a7c29f89b9f9b"
     BIBISAMA_GROUP = "01a2088d7816720ba3738e4d29c119a6"
     KABUKI_GROUP = "01a208b44d5c70ff86a74d739fb123c5"
+    ONI_A_GROUP = "01a221ca646a765ba45e71aafee72aef"
+    ONI_B_GROUP = "01a221ca997a705fa76d8435a01986c9"
+    YUUTSU_GROUP = "01a222039ba5751ea17bbcd84ab94727"
+    GUNUMI_GINTOKI_GROUP = "01a22231897876dea2c8d59f99555c09"
+    GUNUMI_HIJIKATA_GROUP = "01a22231a91d77f28c9e1ea900f38cb9"
+    NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
     assert NEW_GROUP in published
@@ -54,8 +60,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert HEINEKORO4_GROUP in allow_ids
     assert BIBISAMA_GROUP in allow_ids
     assert KABUKI_GROUP in allow_ids
-    assert len(allow_ids) == 147
-    assert allow_ids - published <= {KABUKI_GROUP}
+    assert NEW_TODAY <= allow_ids
+    assert len(allow_ids) == 152
+    assert allow_ids - published <= NEW_TODAY
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -146,18 +153,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert "萬事屋外套（Bomber Jacket / White / M-L）" in item_names
         assert "定春毛衣（Sadaharu Sweater / M-L）" in item_names
         assert "雪中萬事屋毛衣（Yorozuya Snow Day Sweater / XS-S）" in item_names
-        yu_black = next(
-            item[3]
-            for order in bibisama["o"] if order["b"] == "魚魚"
-            for item in order["it"] if item[0] == "真選組外套（Bomber Jacket / Black / XS-S）"
-        )
-        assert yu_black == "recorded"
-        assert {
-            item[3]
-            for order in bibisama["o"]
-            for item in order["it"]
-            if not (order["b"] == "魚魚" and item[0] == "真選組外套（Bomber Jacket / Black / XS-S）")
-        } == {"ordered"}
+        assert {item[3] for order in bibisama["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in bibisama["o"] for item in order["it"])
     if KABUKI_GROUP in published:
         kabuki = next(item for item in public["gbs"] if item["id"] == KABUKI_GROUP)
@@ -181,11 +177,87 @@ def test_published_snapshot_matches_the_allowlist():
         assert adie["self"]
         assert all(not order["self"] for order in kabuki["o"] if order["b"] != "阿蝶")
         item_names = {item[0] for order in kabuki["o"] for item in order["it"]}
-        assert "笔记本（预售送亚克力+贴纸）" in item_names
+        assert "本子（预售送亚克力+贴纸）" in item_names
         assert "明信片套组" in item_names
         assert "票根套组" in item_names
         assert {item[3] for order in kabuki["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in kabuki["o"] for item in order["it"])
+
+    if ONI_A_GROUP in published:
+        oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
+        charges = {order["b"]: order["charge"] for order in oni_a["o"]}
+        assert charges == {
+            "扣咩": 327, "小艾": 327, "佐佐": 327, "Mita": 327, "阿辰": 327,
+            "拿鐵": 327, "優尼": 327, "阿魯": 327, "皮卡": 327, "阿蝶": 0,
+        }
+        assert oni_a["st"] == "closed"
+        assert oni_a["cur"] == "JPY"
+        assert oni_a["img"]
+        adie = next(order for order in oni_a["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in oni_a["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in oni_a["o"] for item in order["it"]}
+        assert item_names == {"鬼と怪物"}
+        assert {item[3] for order in oni_a["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in oni_a["o"] for item in order["it"])
+        buyer_names = {buyer["n"] for buyer in public["buyers"]}
+        assert "小艾" in buyer_names
+    if ONI_B_GROUP in published:
+        oni_b = next(item for item in public["gbs"] if item["id"] == ONI_B_GROUP)
+        charges = {order["b"]: order["charge"] for order in oni_b["o"]}
+        assert charges == {"草凡": 342, "苦骸": 342, "小雯": 342, "淑麗": 342, "魚魚": 342, "皮卡": 342}
+        assert oni_b["st"] == "closed"
+        assert oni_b["cur"] == "JPY"
+        assert oni_b["img"]
+        assert all(not order["self"] for order in oni_b["o"])
+        item_names = {item[0] for order in oni_b["o"] for item in order["it"]}
+        assert item_names == {"鬼と怪物"}
+        assert {item[3] for order in oni_b["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in oni_b["o"] for item in order["it"])
+    if YUUTSU_GROUP in published:
+        yuutsu = next(item for item in public["gbs"] if item["id"] == YUUTSU_GROUP)
+        charges = {order["b"]: order["charge"] for order in yuutsu["o"]}
+        assert charges == {
+            "阿魯": 299, "Mita": 299, "草凡": 299, "優尼": 299, "拿鐵": 299, "小雯": 299, "阿蝶": 0,
+        }
+        assert yuutsu["st"] == "closed"
+        assert yuutsu["cur"] == "JPY"
+        assert yuutsu["img"]
+        adie = next(order for order in yuutsu["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in yuutsu["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in yuutsu["o"] for item in order["it"]}
+        assert item_names == {"その男、嫉妬につき", "Ginhiji Daily Life"}
+        assert {item[3] for order in yuutsu["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in yuutsu["o"] for item in order["it"])
+    if GUNUMI_GINTOKI_GROUP in published:
+        gintoki = next(item for item in public["gbs"] if item["id"] == GUNUMI_GINTOKI_GROUP)
+        charges = {order["b"]: order["charge"] for order in gintoki["o"]}
+        assert charges == {"阿蝶": 0, "Mita": 326, "白米": 326}
+        assert gintoki["st"] == "closed"
+        assert gintoki["cur"] == "CNY"
+        assert gintoki["img"]
+        adie = next(order for order in gintoki["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in gintoki["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in gintoki["o"] for item in order["it"]}
+        assert "坂田银时" in "".join(item_names)
+        assert {item[3] for order in gintoki["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in gintoki["o"] for item in order["it"])
+    if GUNUMI_HIJIKATA_GROUP in published:
+        hijikata = next(item for item in public["gbs"] if item["id"] == GUNUMI_HIJIKATA_GROUP)
+        charges = {order["b"]: order["charge"] for order in hijikata["o"]}
+        assert charges == {"阿蝶": 0, "Mita": 325, "白米": 325}
+        assert hijikata["st"] == "closed"
+        assert hijikata["cur"] == "CNY"
+        assert hijikata["img"]
+        adie = next(order for order in hijikata["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in hijikata["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in hijikata["o"] for item in order["it"]}
+        assert "土方十四郎" in "".join(item_names)
+        assert {item[3] for order in hijikata["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in hijikata["o"] for item in order["it"])
     group = next(item for item in public["gbs"] if item["id"] == NEW_GROUP)
     charges = {order["b"]: order["charge"] for order in group["o"]}
     assert charges["草凡"] == 800
@@ -225,6 +297,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert BIBISAMA_GROUP not in end_ids
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in end_ids
+    for group_id in NEW_TODAY:
+        assert group_id not in billing_ids
+        assert group_id not in end_ids
     assert all(entry.buyers is None for entry in end_entries)
     assert set(billing_ids).isdisjoint(end_ids)
     assert "billingEnd" in public
