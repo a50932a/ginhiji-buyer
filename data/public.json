@@ -23878,6 +23878,29 @@
       ]
     }
   ],
+  "billingStart": {
+    "items": [
+      {
+        "name": "98K 银魂吃饱饱系列毛绒挂件",
+        "amount": 588,
+        "note": "人民幣 ¥115.84"
+      }
+    ],
+    "empty": "月初暫無款項請款",
+    "buyers": [
+      {
+        "name": "Mita",
+        "total": 588,
+        "items": [
+          {
+            "name": "98K 银魂吃饱饱系列毛绒挂件",
+            "amount": 588,
+            "note": ""
+          }
+        ]
+      }
+    ]
+  },
   "billing": {
     "items": [],
     "empty": "月中暫無款項請款",

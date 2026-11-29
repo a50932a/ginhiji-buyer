@@ -80,6 +80,16 @@ def run_sync(root: Path, source, *, now: datetime | None = None, dry_run: bool =
     if not set(end_ids) <= set(allowlist):
         raise SchemaError("月底請款預告含有未允許的團")
     empty_end_text = str(end_file.get("empty") or "月底暫無款項請款")
+    start_file, start_entries = load_billing_file(
+        root / "sync" / "billing_month_start.json",
+        required=False,
+        allow_empty=True,
+        default_empty="月初暫無款項請款",
+    )
+    start_ids = [entry.id for entry in start_entries]
+    if not set(start_ids) <= set(allowlist):
+        raise SchemaError("月初請款預告含有未允許的團")
+    empty_start_text = str(start_file.get("empty") or "月初暫無款項請款")
     buyer_aliases = load_buyer_aliases(root / "sync" / "buyer_aliases.json")
     offset_notes = load_offset_notes(root / "sync" / "offset_notes.json")
     previous = _read_public(root / "data" / "public.json")
@@ -129,6 +139,8 @@ def run_sync(root: Path, source, *, now: datetime | None = None, dry_run: bool =
         offset_notes=offset_notes,
         billing_end_ids=end_entries,
         empty_end_text=empty_end_text,
+        billing_start_ids=start_entries,
+        empty_start_text=empty_start_text,
     )
     if content_signature(public) != content_signature(previous):
         public["fetchedAt"] = fetched_at
@@ -315,6 +327,11 @@ def _read_public(path: Path) -> dict | None:
         payload = {
             **payload,
             "billingEnd": {"items": [], "empty": "月底暫無款項請款", "buyers": []},
+        }
+    if isinstance(payload, dict) and "billingStart" not in payload:
+        payload = {
+            **payload,
+            "billingStart": {"items": [], "empty": "月初暫無款項請款", "buyers": []},
         }
     validate_public(payload)
     return payload
