@@ -262,8 +262,8 @@ def test_published_snapshot_matches_the_allowlist():
     charges = {order["b"]: order["charge"] for order in group["o"]}
     assert charges["草凡"] == 800
     assert charges["阿魯"] == 724
-    assert group["st"] == "closed"
-    assert {item[3] for order in group["o"] for item in order["it"]} == {"ordered"}
+    assert group["st"] == "arrived"
+    assert {item[3] for order in group["o"] for item in order["it"]} == {"packing"}
     assert _banned_keys(public) == set()
     billing = json.loads((ROOT / "sync" / "billing_groups.json").read_text(encoding="utf-8"))
     billing_entries = parse_billing_include(billing["include"], allow_empty=False)
@@ -273,6 +273,11 @@ def test_published_snapshot_matches_the_allowlist():
     banpresto = next(entry for entry in billing_entries if entry.id == "01a19329f6517208831dbe5a9077520e")
     assert banpresto.buyers == ("Kris", "Mita")
     assert sum(1 for entry in billing_entries if entry.buyers is not None) == 1
+    start = json.loads((ROOT / "sync" / "billing_month_start.json").read_text(encoding="utf-8"))
+    start_entries = parse_billing_include(start["include"], allow_empty=False)
+    start_ids = [entry.id for entry in start_entries]
+    assert start["empty"] == "月初暫無款項請款"
+    assert start_ids == ["01a1fccfa14f7686bd3220d143d1d87d"]
     end = json.loads((ROOT / "sync" / "billing_month_end.json").read_text(encoding="utf-8"))
     end_entries = parse_billing_include(end["include"], allow_empty=False)
     end_ids = [entry.id for entry in end_entries]
@@ -286,22 +291,45 @@ def test_published_snapshot_matches_the_allowlist():
     ]
     assert set(end_ids) <= published
     assert CHIBAOBAO_GROUP not in billing_ids
+    assert CHIBAOBAO_GROUP in start_ids
     assert CHIBAOBAO_GROUP not in end_ids
     assert SAKAMOTO_GROUP not in billing_ids
+    assert SAKAMOTO_GROUP not in start_ids
     assert SAKAMOTO_GROUP in end_ids
     assert QIANSHOU_GROUP not in billing_ids
+    assert QIANSHOU_GROUP not in start_ids
     assert QIANSHOU_GROUP not in end_ids
     assert HEINEKORO4_GROUP not in billing_ids
+    assert HEINEKORO4_GROUP not in start_ids
     assert HEINEKORO4_GROUP not in end_ids
     assert BIBISAMA_GROUP not in billing_ids
+    assert BIBISAMA_GROUP not in start_ids
     assert BIBISAMA_GROUP not in end_ids
     assert KABUKI_GROUP not in billing_ids
+    assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
     for group_id in NEW_TODAY:
         assert group_id not in billing_ids
+        assert group_id not in start_ids
         assert group_id not in end_ids
+    assert all(entry.buyers is None for entry in start_entries)
     assert all(entry.buyers is None for entry in end_entries)
     assert set(billing_ids).isdisjoint(end_ids)
+    assert set(billing_ids).isdisjoint(start_ids)
+    assert set(start_ids).isdisjoint(end_ids)
+    assert "billingStart" in public
+    assert set(public["billingStart"]) == {"items", "empty", "buyers"}
+    assert public["billingStart"]["empty"] == "月初暫無款項請款"
+    assert public["billingStart"]["items"] == [
+        {"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 588, "note": "人民幣 ¥115.84"}
+    ]
+    assert public["billingStart"]["buyers"] == [
+        {
+            "name": "Mita",
+            "total": 588,
+            "items": [{"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 588, "note": ""}],
+        }
+    ]
     assert "billingEnd" in public
     assert set(public["billingEnd"]) == {"items", "empty", "buyers"}
     aliases = load_buyer_aliases(ROOT / "sync" / "buyer_aliases.json")
@@ -354,16 +382,22 @@ def test_page_loads_the_projection_instead_of_embedding_it():
     assert html.count('class="panel billing"') == 1
     section = html.split('<section class="panel billing">', 1)[1].split("</section>", 1)[0]
     assert "近期請款預告" in section
+    assert "<h3>月初請款</h3>" in section
     assert "<h3>月中請款</h3>" in section
     assert "<h3>月底請款</h3>" in section
+    assert 'id="billingStart"' in section
     assert 'id="billing"' in section
     assert 'id="billingEnd"' in section
     assert "bl-note" in section
+    assert section.index("<h3>月初請款</h3>") < section.index('id="billingStart"')
+    assert section.index('id="billingStart"') < section.index("<h3>月中請款</h3>")
     assert section.index("<h3>月中請款</h3>") < section.index('id="billing"')
     assert section.index('id="billing"') < section.index("<h3>月底請款</h3>")
     assert section.index('id="billingEnd"') < section.index("付款注意事項：")
     assert "月底請款預告" not in html
+    assert "月初請款預告" not in html
     assert html.count("付款注意事項：") == 1
+    assert 'renderBilling("billingStart", DATA.billingStart, "月初暫無款項請款")' in html
     assert 'renderBilling("billingEnd", DATA.billingEnd, "月底暫無款項請款")' in html
     assert 'renderBilling("billing", DATA.billing, "月中暫無款項請款")' in html
     public = json.loads((ROOT / "data" / "public.json").read_text(encoding="utf-8"))

@@ -344,6 +344,10 @@ footer{color:var(--faint);font-size:12px;padding:28px 0 40px;text-align:center}
     <section class="panel billing">
       <h2><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></span>近期請款預告</h2>
       <div class="bl-part">
+        <h3>月初請款</h3>
+        <div id="billingStart"></div>
+      </div>
+      <div class="bl-part">
         <h3>月中請款</h3>
         <div id="billing"></div>
       </div>
@@ -582,6 +586,7 @@ function renderBilling(id, data, emptyDefault){
     ${groupView?`<details class="bl-more"><summary>依團購檢視</summary>${groupView}</details>`:""}`;
   $("#"+toggleId).onclick = e=>{ const ds=[...document.querySelectorAll("#"+id+" .bl-buyer")], open=ds.some(d=>!d.open); ds.forEach(d=>d.open=open); e.target.textContent = open?"全部收合":"全部展開"; };
 }
+renderBilling("billingStart", DATA.billingStart, "月初暫無款項請款");
 renderBilling("billing", DATA.billing, "月中暫無款項請款");
 renderBilling("billingEnd", DATA.billingEnd, "月底暫無款項請款");
 

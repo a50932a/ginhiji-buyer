@@ -21,7 +21,7 @@ CURRENCY_LABEL = {"JPY": "日幣", "CNY": "人民幣", "TWD": "台幣", "NTD": "
 _ID = re.compile(r"^[0-9a-f]{32}$")
 _CURRENCY = re.compile(r"^[A-Z]{3,4}$")
 
-TOP_KEYS = {"fetchedAt", "gbs", "buyers", "billing", "billingEnd"}
+TOP_KEYS = {"fetchedAt", "gbs", "buyers", "billingStart", "billing", "billingEnd"}
 GROUP_KEYS = {"id", "n", "src", "cur", "st", "dt", "img", "url", "rate", "fees", "o"}
 ORDER_KEYS = {"b", "self", "gc", "fc", "charge", "sv", "paid", "rem", "it", "pay"}
 BUYER_KEYS = {"n", "gc", "q", "charge", "paid", "rem", "off", "offs", "lines"}
@@ -147,6 +147,8 @@ def project_publication(
     offset_notes=None,
     billing_end_ids: list | None = None,
     empty_end_text: str = "月底暫無款項請款",
+    billing_start_ids: list | None = None,
+    empty_start_text: str = "月初暫無款項請款",
 ) -> tuple[dict, dict[str, str]]:
     aliases = parse_buyer_aliases(buyer_aliases)
     notes = parse_offset_notes(offset_notes)
@@ -160,6 +162,12 @@ def project_publication(
     groups.sort(key=lambda group: group["dt"], reverse=True)
     buyers = _build_buyers(groups, aliases)
     _assert_summary(buyers, summary_buyers, aliases)
+    billing_start = _build_billing(
+        groups,
+        parse_billing_include(list(billing_start_ids or [])),
+        empty_start_text,
+        aliases,
+    )
     billing = _build_billing(groups, parse_billing_include(list(billing_ids)), empty_text, aliases)
     billing_end = _build_billing(
         groups,
@@ -171,6 +179,7 @@ def project_publication(
         "fetchedAt": fetched_at,
         "gbs": groups,
         "buyers": buyers,
+        "billingStart": billing_start,
         "billing": billing,
         "billingEnd": billing_end,
     }
@@ -209,6 +218,7 @@ def validate_public(public: dict) -> None:
     for buyer in public["buyers"]:
         if set(buyer) != BUYER_KEYS:
             raise SchemaError("買家公開欄位與網站不一致")
+    _validate_billing(public["billingStart"])
     _validate_billing(public["billing"])
     _validate_billing(public["billingEnd"])
 
