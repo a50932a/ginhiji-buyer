@@ -49,6 +49,7 @@ def test_published_snapshot_matches_the_allowlist():
     YUUTSU_GROUP = "01a222039ba5751ea17bbcd84ab94727"
     GUNUMI_GINTOKI_GROUP = "01a22231897876dea2c8d59f99555c09"
     GUNUMI_HIJIKATA_GROUP = "01a22231a91d77f28c9e1ea900f38cb9"
+    COASTER_GROUP = "01a227ca4a4e710889ad640076581589"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -61,8 +62,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert BIBISAMA_GROUP in allow_ids
     assert KABUKI_GROUP in allow_ids
     assert NEW_TODAY <= allow_ids
-    assert len(allow_ids) == 152
-    assert allow_ids - published <= NEW_TODAY
+    assert COASTER_GROUP in allow_ids
+    assert len(allow_ids) == 153
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -182,6 +184,19 @@ def test_published_snapshot_matches_the_allowlist():
         assert "票根套组" in item_names
         assert {item[3] for order in kabuki["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in kabuki["o"] for item in order["it"])
+
+    if COASTER_GROUP in published:
+        coaster = next(item for item in public["gbs"] if item["id"] == COASTER_GROUP)
+        charges = {order["b"]: order["charge"] for order in coaster["o"]}
+        assert charges == {"白米": 143}
+        assert coaster["st"] == "closed"
+        assert coaster["cur"] == "CNY"
+        assert coaster["img"]
+        assert all(not order["self"] for order in coaster["o"])
+        item_names = {item[0] for order in coaster["o"] for item in order["it"]}
+        assert item_names == {"银魂丸井快闪片面花柄和装亚克力杯垫"}
+        assert {item[3] for order in coaster["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in coaster["o"] for item in order["it"])
 
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
@@ -308,7 +323,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY:
+    for group_id in NEW_TODAY | {COASTER_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
