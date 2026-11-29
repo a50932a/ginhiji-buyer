@@ -490,7 +490,21 @@ def _build_buyers(groups: list[dict], aliases: dict[str, str] | None = None) -> 
                 if payment[3]:
                     buyer["off"] += payment[0]
                     buyer["offs"].append([group["n"], payment[1], payment[0], payment[2]])
+    for buyer in aggregated.values():
+        buyer["offs"] = sort_offset_details(buyer["offs"])
     return [aggregated[name] for name in sorted(aggregated)]
+
+
+def sort_offset_details(rows: list[list]) -> list[list]:
+    """抵扣明細依收款日期新到舊；同一天依原本蒐集順序反向。"""
+    return [
+        row
+        for _index, row in sorted(
+            enumerate(rows),
+            key=lambda item: (item[1][1], item[0]),
+            reverse=True,
+        )
+    ]
 
 
 def _assert_summary(
