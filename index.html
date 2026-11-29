@@ -733,6 +733,10 @@ $("#ilist").addEventListener("click", e=>{const h=e.target.closest(".irow.h [dat
 // ---------- buyers ----------
 $("#bsort").addEventListener("change", e=>{const [k,d]=e.target.value.split(","); S.bsort=[k,+d]; renderBuyers();});
 $("#bowe").addEventListener("change", e=>{S.bowe=e.target.checked; renderBuyers();});
+function sortOffs(offs){
+  // 收款日期新到舊；同一天依資料原順序反向（較後寫入的在上）
+  return (offs||[]).map((x,i)=>[x,i]).sort((a,b)=>a[0][1]<b[0][1]?1:a[0][1]>b[0][1]?-1:b[1]-a[1]).map(x=>x[0]);
+}
 function renderBuyers(){
   const l = sortBy(DATA.buyers.filter(b=>(!S.bowe || b.rem>0) && (!S.q || b.n.toLowerCase().includes(S.q))), S.bsort);
   $("#bcount").textContent = `${l.length} 位`;
@@ -747,11 +751,11 @@ function renderBuyers(){
       </div>
       ${b.lines.length?`<div class="blines">${lines.map(x=>`<div class="ln"><span title="${esc(x[0])}"><i class="dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:${gcol(x[1])}"></i>${esc(x[0])}</span><span class="red num">${nt(x[3])}</span></div>`).join("")}
         ${b.lines.length>4?`<button class="more" data-n="${esc(b.n)}">${more?"收合":`還有 ${b.lines.length-4} 團未付…`}</button>`:""}</div>`:""}
-      ${b.offs.length?(()=>{const om=S.omore.has(b.n), offs=om?b.offs:b.offs.slice(0,3); return `<div class="boffs">
-        <div class="hd"><span>抵扣明細（${b.offs.length} 筆）</span><span class="num">合計 ${nt(b.off)}</span></div>
+      ${b.offs.length?(()=>{const all=sortOffs(b.offs), om=S.omore.has(b.n), offs=om?all:all.slice(0,3); return `<div class="boffs">
+        <div class="hd"><span>抵扣明細（${all.length} 筆）</span><span class="num">合計 ${nt(b.off)}</span></div>
         ${offs.map(x=>`<div class="of"><div class="r1"><span title="${esc(x[0])}">${esc(x[0])}</span><b class="num">${nt(x[2])}</b></div>
           <div class="why"><i class="num">${x[1]}</i>${esc(x[3])}</div></div>`).join("")}
-        ${b.offs.length>3?`<button class="more omore" data-n="${esc(b.n)}">${om?"收合":`還有 ${b.offs.length-3} 筆抵扣…`}</button>`:""}</div>`;})():""}
+        ${all.length>3?`<button class="more omore" data-n="${esc(b.n)}">${om?"收合":`還有 ${all.length-3} 筆抵扣…`}</button>`:""}</div>`;})():""}
     </div>`;
   }).join("") || `<div class="empty">沒有符合的買家</div>`;
 }

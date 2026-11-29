@@ -73,7 +73,7 @@ def test_published_snapshot_matches_the_allowlist():
     if CHIBAOBAO_GROUP in published:
         chibaobao = next(item for item in public["gbs"] if item["id"] == CHIBAOBAO_GROUP)
         charges = {order["b"]: order["charge"] for order in chibaobao["o"]}
-        assert charges["Mita"] == 588
+        assert charges["Mita"] == 597
         assert chibaobao["st"] == "closed"
         assert chibaobao["cur"] == "CNY"
         self_orders = [order for order in chibaobao["o"] if order["b"] == "阿蝶"]
@@ -321,13 +321,13 @@ def test_published_snapshot_matches_the_allowlist():
     assert set(public["billingStart"]) == {"items", "empty", "buyers"}
     assert public["billingStart"]["empty"] == "月初暫無款項請款"
     assert public["billingStart"]["items"] == [
-        {"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 588, "note": "人民幣 ¥115.84"}
+        {"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 597, "note": "人民幣 ¥115.84"}
     ]
     assert public["billingStart"]["buyers"] == [
         {
             "name": "Mita",
-            "total": 588,
-            "items": [{"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 588, "note": ""}],
+            "total": 597,
+            "items": [{"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 597, "note": ""}],
         }
     ]
     assert "billingEnd" in public
@@ -359,6 +359,13 @@ def test_published_snapshot_matches_the_allowlist():
     if caofan_offs and all(payment[3] for payment in caofan_offs):
         assert caofan["off"] == 1365
         assert len(caofan["offs"]) == 4
+        assert [row[1] for row in caofan["offs"]] == ["2026-11-08"] * 4
+        assert [row[0] for row in caofan["offs"]] == [
+            "据え膳食わぬは【特典付】（123223416）",
+            "《G·1010》银土合志",
+            "ロマンチックドリーム、土方総受けアンソロジー 副長争奪戦",
+            "銀土と犬イラストブック",
+        ]
 
 
 def test_page_loads_the_projection_instead_of_embedding_it():
@@ -367,6 +374,8 @@ def test_page_loads_the_projection_instead_of_embedding_it():
     assert "const DATA = {" not in html
     assert "含抵扣" in html
     assert "o.pay.filter(p=>p[3])" in html
+    assert "function sortOffs(" in html
+    assert "sortOffs(b.offs)" in html
     notice = (
         "付款注意事項：",
         "月初請款請於每月4日前付款。",

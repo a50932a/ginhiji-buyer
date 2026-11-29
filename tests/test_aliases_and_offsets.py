@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from sync.errors import SchemaError
-from sync.project import parse_buyer_aliases, parse_offset_notes, project_publication
+from sync.project import parse_buyer_aliases, parse_offset_notes, project_publication, sort_offset_details
 from sync.sync_orders import load_buyer_aliases, load_offset_notes, run_sync
 from tests.test_project import base_group, flat, item
 from tests.test_sync_run import FakeSource, site_root
@@ -68,6 +68,104 @@ def test_offset_note_marks_deduction_even_if_previous_flag_was_zero():
     assert buyer["rem"] == 0
     assert buyer["off"] == 1365
     assert buyer["offs"] == [["測試團", "2026-11-08", 1365, "銀土T、銀土立牌"]]
+
+
+def test_sort_offset_details_newest_date_first_and_reverses_same_day():
+    rows = [
+        ["較早的團", "2026-10-01", 10, "舊"],
+        ["同一天先寫入", "2026-11-01", 20, "先"],
+        ["同一天後寫入", "2026-11-01", 30, "後"],
+        ["最新的團", "2026-11-08", 40, "新"],
+    ]
+    assert sort_offset_details(rows) == [
+        ["最新的團", "2026-11-08", 40, "新"],
+        ["同一天後寫入", "2026-11-01", 30, "後"],
+        ["同一天先寫入", "2026-11-01", 20, "先"],
+        ["較早的團", "2026-10-01", 10, "舊"],
+    ]
+
+
+def test_offset_details_use_payment_date_newest_first_across_groups():
+    early = "c" * 32
+    later = "d" * 32
+    note = "銀土T、銀土立牌"
+    early_detail = {
+        "groupBuy": {**base_group(early), "name": "較早開的團", "startedAt": "2026-09-01"},
+        "orders": [
+            {
+                "id": "order-early",
+                "buyerName": "草凡",
+                "isSelf": False,
+                "items": [item("early-1", "品項", "100", "")],
+                "payments": [
+                    {"amount": "10", "paidAt": "2026-10-01", "note": note},
+                    {"amount": "20", "paidAt": "2026-11-01", "note": note},
+                ],
+            }
+        ],
+        "fees": [],
+        "settlement": {
+            "orders": [
+                {
+                    "orderId": "order-early",
+                    "goodsCharge": "30",
+                    "feeCharge": "0",
+                    "charge": "30",
+                    "paidSum": "30",
+                    "remaining": "0",
+                }
+            ]
+        },
+    }
+    later_detail = {
+        "groupBuy": {**base_group(later), "name": "較晚開的團", "startedAt": "2026-10-15"},
+        "orders": [
+            {
+                "id": "order-later",
+                "buyerName": "草凡",
+                "isSelf": False,
+                "items": [item("later-1", "品項", "100", "")],
+                "payments": [
+                    {"amount": "30", "paidAt": "2026-11-01", "note": note},
+                    {"amount": "40", "paidAt": "2026-11-08", "note": note},
+                ],
+            }
+        ],
+        "fees": [],
+        "settlement": {
+            "orders": [
+                {
+                    "orderId": "order-later",
+                    "goodsCharge": "70",
+                    "feeCharge": "0",
+                    "charge": "70",
+                    "paidSum": "70",
+                    "remaining": "0",
+                }
+            ]
+        },
+    }
+    public, _images = project_publication(
+        [early_detail, later_detail],
+        {
+            early: [flat("early-1", early, "品項", "100", "")],
+            later: [flat("later-1", later, "品項", "100", "")],
+        },
+        [{"name": "草凡", "charge": "100", "paidSum": "100", "remaining": "0"}],
+        previous=None,
+        billing_ids=[],
+        fetched_at="2026-11-14 14:00",
+        empty_text="沒有",
+        offset_notes=[note],
+    )
+    buyer = public["buyers"][0]
+    assert buyer["off"] == 100
+    assert buyer["offs"] == [
+        ["較晚開的團", "2026-11-08", 40, note],
+        ["較晚開的團", "2026-11-01", 30, note],
+        ["較早開的團", "2026-11-01", 20, note],
+        ["較早開的團", "2026-10-01", 10, note],
+    ]
 
 
 def test_order_paid_includes_deduction_payments():
