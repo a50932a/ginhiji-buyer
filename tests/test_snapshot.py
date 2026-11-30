@@ -50,6 +50,7 @@ def test_published_snapshot_matches_the_allowlist():
     GUNUMI_GINTOKI_GROUP = "01a22231897876dea2c8d59f99555c09"
     GUNUMI_HIJIKATA_GROUP = "01a22231a91d77f28c9e1ea900f38cb9"
     COASTER_GROUP = "01a227ca4a4e710889ad640076581589"
+    POTEPOTTE_GROUP = "01a22d2c4e997681acc9148a2a33715f"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -63,8 +64,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP in allow_ids
     assert NEW_TODAY <= allow_ids
     assert COASTER_GROUP in allow_ids
-    assert len(allow_ids) == 153
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP}
+    assert POTEPOTTE_GROUP in allow_ids
+    assert len(allow_ids) == 154
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -198,6 +200,19 @@ def test_published_snapshot_matches_the_allowlist():
         assert {item[3] for order in coaster["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in coaster["o"] for item in order["it"])
 
+    if POTEPOTTE_GROUP in published:
+        potepotte = next(item for item in public["gbs"] if item["id"] == POTEPOTTE_GROUP)
+        charges = {order["b"]: order["charge"] for order in potepotte["o"]}
+        assert charges == {"白米": 705}
+        assert potepotte["st"] == "closed"
+        assert potepotte["cur"] == "CNY"
+        assert potepotte["img"]
+        assert all(not order["self"] for order in potepotte["o"])
+        item_names = {item[0] for order in potepotte["o"] for item in order["it"]}
+        assert item_names == {"【包邮出】土方隐藏款-万代potepotte银魂坐姿二弹手办"}
+        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in potepotte["o"] for item in order["it"])
+
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
         charges = {order["b"]: order["charge"] for order in oni_a["o"]}
@@ -278,7 +293,8 @@ def test_published_snapshot_matches_the_allowlist():
     assert charges["草凡"] == 800
     assert charges["阿魯"] == 724
     assert group["st"] == "arrived"
-    assert {item[3] for order in group["o"] for item in order["it"]} == {"packing"}
+    assert {item[3] for order in group["o"] if order["b"] == "草凡" for item in order["it"]} == {"packing"}
+    assert {item[3] for order in group["o"] if order["b"] == "阿魯" for item in order["it"]} == {"delivered"}
     assert _banned_keys(public) == set()
     billing = json.loads((ROOT / "sync" / "billing_groups.json").read_text(encoding="utf-8"))
     billing_entries = parse_billing_include(billing["include"], allow_empty=False)
@@ -323,7 +339,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
