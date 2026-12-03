@@ -568,9 +568,23 @@ def _build_billing(
             display = canonical_buyer(order["b"], aliases)
             buyer = buyers.setdefault(display, {"name": display, "total": 0, "items": []})
             buyer["total"] += order["rem"]
-            buyer["items"].append({"name": group["n"], "amount": order["rem"], "note": ""})
+            buyer["items"].append(
+                {"name": _billing_item_name(order, group["n"]), "amount": order["rem"], "note": ""}
+            )
     ordered = sorted(buyers.values(), key=lambda buyer: (-buyer["total"], buyer["name"]))
     return {"items": items, "empty": empty_text, "buyers": ordered}
+
+
+def _billing_item_name(order: dict, group_name: str) -> str:
+    names: list[str] = []
+    seen: set[str] = set()
+    for item in order.get("it") or []:
+        name = item[0] if item else ""
+        if not name or name in seen:
+            continue
+        seen.add(name)
+        names.append(name)
+    return "、".join(names) if names else group_name
 
 
 def _billing_orders(group: dict, allowed: tuple[str, ...] | None) -> list[dict]:
