@@ -70,7 +70,7 @@ def test_published_snapshot_matches_the_allowlist():
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
-        assert charges["Mita"] == 4070
+        assert charges["Mita"] == 4146
         assert xianyu["st"] == "closed"
         assert xianyu["cur"] == "CNY"
         assert xianyu["img"]

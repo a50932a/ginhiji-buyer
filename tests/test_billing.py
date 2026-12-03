@@ -79,11 +79,11 @@ def test_billing_buyer_list_includes_only_named_unpaid_buyers():
     buyers = {row["name"]: row for row in public["billing"]["buyers"]}
     assert buyers["Kris"]["total"] == 704
     assert buyers["Kris"]["items"] == [
-        {"name": filtered_name, "amount": 604, "note": ""},
-        {"name": plain_name, "amount": 100, "note": ""},
+        {"name": "銀时、土方", "amount": 604, "note": ""},
+        {"name": "對照品", "amount": 100, "note": ""},
     ]
     assert buyers["Mita"]["total"] == 604
-    assert buyers["Mita"]["items"] == [{"name": filtered_name, "amount": 604, "note": ""}]
+    assert buyers["Mita"]["items"] == [{"name": "銀时、土方", "amount": 604, "note": ""}]
     assert "小芳" not in buyers
     assert "小衛" not in buyers
     assert "白米" not in buyers
@@ -104,16 +104,131 @@ def test_billing_plain_id_still_includes_every_unpaid_non_self_buyer():
         fetched_at="2026-11-14 14:00",
         empty_text="月中暫無款項請款",
     )
-    name = details[0]["groupBuy"]["name"]
+    assert public["billing"]["items"][0]["name"] == details[0]["groupBuy"]["name"]
     assert public["billing"]["items"][0]["amount"] == 1208 + 306 + 604
-    buyers = {row["name"] for row in public["billing"]["buyers"]}
-    assert buyers == {"Kris", "Mita", "小芳", "小衛"}
-    amounts = {
-        row["name"]: next(item["amount"] for item in row["items"] if item["name"] == name)
-        for row in public["billing"]["buyers"]
-        if any(item["name"] == name for item in row["items"])
+    buyers = {row["name"]: row for row in public["billing"]["buyers"]}
+    assert set(buyers) == {"Kris", "Mita", "小芳", "小衛"}
+    assert buyers["Kris"]["items"] == [{"name": "銀时、土方", "amount": 604, "note": ""}]
+    assert buyers["Mita"]["items"] == [{"name": "銀时、土方", "amount": 604, "note": ""}]
+    assert buyers["小芳"]["items"] == [{"name": "土方", "amount": 306, "note": ""}]
+    assert buyers["小衛"]["items"] == [{"name": "銀时、冲田", "amount": 604, "note": ""}]
+    assert {row["name"]: row["total"] for row in public["billing"]["buyers"]} == {
+        "Kris": 604,
+        "Mita": 604,
+        "小芳": 306,
+        "小衛": 604,
     }
-    assert amounts == {"Kris": 604, "Mita": 604, "小芳": 306, "小衛": 604}
+
+
+def test_billing_buyer_lines_list_only_purchased_items():
+    group_id = "c" * 32
+    details = [
+        {
+            "groupBuy": {
+                **base_group(group_id),
+                "name": "ロマンチックドリーム、土方総受けアンソロジー 副長争奪戦",
+                "currency": "JPY",
+                "chargeRate": "0.23",
+            },
+            "orders": [
+                _order("kris", "Kris", [_item("k1", "ロマンチックドリーム", "550")], False),
+                _order(
+                    "mita",
+                    "Mita",
+                    [
+                        _item("m1", "土方総受けアンソロジー 副長争奪戦【特典付】", "2420"),
+                        _item("m2", "ロマンチックドリーム", "550"),
+                    ],
+                    False,
+                ),
+                _order(
+                    "sasa",
+                    "佐佐",
+                    [_item("s1", "土方総受けアンソロジー 副長争奪戦【特典付】", "2420")],
+                    False,
+                ),
+                _order(
+                    "self",
+                    "阿蝶",
+                    [
+                        _item("h1", "ロマンチックドリーム", "550"),
+                        _item("h2", "土方総受けアンソロジー 副長争奪戦【特典付】", "2420"),
+                    ],
+                    True,
+                ),
+            ],
+            "fees": [],
+            "settlement": {
+                "orders": [
+                    _settle("kris", "127", "0", "127"),
+                    _settle("mita", "683", "0", "683"),
+                    _settle("sasa", "557", "0", "557"),
+                    _settle("self", "0", "0", "0"),
+                ]
+            },
+        }
+    ]
+    items = {
+        group_id: [
+            flat(row["id"], group_id, row["name"], row["unitPrice"], "") | {"status": row["status"]}
+            for order in details[0]["orders"]
+            for row in order["items"]
+        ]
+    }
+    summary = [
+        {"name": "Kris", "charge": "127", "paidSum": "0", "remaining": "127"},
+        {"name": "Mita", "charge": "683", "paidSum": "0", "remaining": "683"},
+        {"name": "佐佐", "charge": "557", "paidSum": "0", "remaining": "557"},
+        {"name": "阿蝶", "charge": "0", "paidSum": "0", "remaining": "0", "isSelfOnly": True},
+    ]
+    public, _images = project_publication(
+        details,
+        items,
+        summary,
+        previous=None,
+        billing_ids=[group_id],
+        fetched_at="2026-12-04 07:01",
+        empty_text="月中暫無款項請款",
+        billing_start_ids=[group_id],
+        empty_start_text="月初暫無款項請款",
+        billing_end_ids=[group_id],
+        empty_end_text="月底暫無款項請款",
+    )
+    group_name = details[0]["groupBuy"]["name"]
+    expected_buyers = {
+        "Mita": {
+            "name": "Mita",
+            "total": 683,
+            "items": [
+                {
+                    "name": "土方総受けアンソロジー 副長争奪戦【特典付】、ロマンチックドリーム",
+                    "amount": 683,
+                    "note": "",
+                }
+            ],
+        },
+        "佐佐": {
+            "name": "佐佐",
+            "total": 557,
+            "items": [
+                {"name": "土方総受けアンソロジー 副長争奪戦【特典付】", "amount": 557, "note": ""}
+            ],
+        },
+        "Kris": {
+            "name": "Kris",
+            "total": 127,
+            "items": [{"name": "ロマンチックドリーム", "amount": 127, "note": ""}],
+        },
+    }
+    for section in ("billingStart", "billing", "billingEnd"):
+        payload = public[section]
+        assert payload["items"] == [
+            {"name": group_name, "amount": 1367, "note": "日幣 ¥5,940"}
+        ]
+        buyers = {row["name"]: row for row in payload["buyers"]}
+        assert buyers == expected_buyers
+        assert "阿蝶" not in buyers
+        assert sum(row["total"] for row in payload["buyers"]) == 1367
 
 
 def test_billing_missing_named_buyer_aborts():
