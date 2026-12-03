@@ -135,14 +135,14 @@ def test_published_snapshot_matches_the_allowlist():
         charges = {order["b"]: order["charge"] for order in bibisama["o"]}
         assert charges == {
             "阿蝶": 0,
-            "魚魚": 5032,
-            "草凡": 1845,
-            "星星": 1845,
-            "Mita": 5032,
-            "佐佐": 2516,
-            "扣咩": 2516,
+            "魚魚": 5371,
+            "草凡": 1969,
+            "星星": 1969,
+            "Mita": 5371,
+            "佐佐": 2686,
+            "扣咩": 2686,
         }
-        assert bibisama["st"] == "closed"
+        assert bibisama["st"] == "arrived"
         assert bibisama["cur"] == "TWD"
         assert bibisama["img"]
         adie = next(order for order in bibisama["o"] if order["b"] == "阿蝶")
@@ -157,7 +157,8 @@ def test_published_snapshot_matches_the_allowlist():
         assert "萬事屋外套（Bomber Jacket / White / M-L）" in item_names
         assert "定春毛衣（Sadaharu Sweater / M-L）" in item_names
         assert "雪中萬事屋毛衣（Yorozuya Snow Day Sweater / XS-S）" in item_names
-        assert {item[3] for order in bibisama["o"] for item in order["it"]} == {"ordered"}
+        assert {item[3] for order in bibisama["o"] if not order["self"] for item in order["it"]} == {"ordered"}
+        assert {item[3] for order in bibisama["o"] if order["self"] for item in order["it"]} == {"completed"}
         assert all(item[5] for order in bibisama["o"] for item in order["it"])
     if KABUKI_GROUP in published:
         kabuki = next(item for item in public["gbs"] if item["id"] == KABUKI_GROUP)
@@ -197,7 +198,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert all(not order["self"] for order in coaster["o"])
         item_names = {item[0] for order in coaster["o"] for item in order["it"]}
         assert item_names == {"银魂丸井快闪片面花柄和装亚克力杯垫"}
-        assert {item[3] for order in coaster["o"] for item in order["it"]} == {"ordered"}
+        assert {item[3] for order in coaster["o"] for item in order["it"]} == {"shipped"}
         assert all(item[5] for order in coaster["o"] for item in order["it"])
 
     if POTEPOTTE_GROUP in published:
@@ -210,7 +211,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert all(not order["self"] for order in potepotte["o"])
         item_names = {item[0] for order in potepotte["o"] for item in order["it"]}
         assert item_names == {"【包邮出】土方隐藏款-万代potepotte银魂坐姿二弹手办"}
-        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"ordered"}
+        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"shipped"}
         assert all(item[5] for order in potepotte["o"] for item in order["it"])
 
     if ONI_A_GROUP in published:
@@ -293,14 +294,37 @@ def test_published_snapshot_matches_the_allowlist():
     assert charges["草凡"] == 800
     assert charges["阿魯"] == 724
     assert group["st"] == "arrived"
-    assert {item[3] for order in group["o"] if order["b"] == "草凡" for item in order["it"]} == {"packing"}
+    assert {item[3] for order in group["o"] if order["b"] == "草凡" for item in order["it"]} == {"completed"}
     assert {item[3] for order in group["o"] if order["b"] == "阿魯" for item in order["it"]} == {"delivered"}
     assert _banned_keys(public) == set()
     billing = json.loads((ROOT / "sync" / "billing_groups.json").read_text(encoding="utf-8"))
     billing_entries = parse_billing_include(billing["include"], allow_empty=False)
     billing_ids = [entry.id for entry in billing_entries]
     assert set(billing_ids) <= published
-    assert NEW_GROUP not in billing_ids
+    assert NEW_GROUP in billing_ids
+    midmonth_new = {
+        "01a16733b03f700cadb0575d237a769b",
+        "01a1673685a1748ebe08e6bbf02e1d20",
+        "01a16734ac29764782c8c69f787a81ba",
+        "01a16730adc8740dbdcecef6ae235252",
+        "01a1672dad44761fb391eaa9391a7133",
+        "01a18dfa52ec755986c1288c186ffa1a",
+        "01a18de2d4fa769b97e0f7d41af981f6",
+        "01a18de926a7768e900728ca44d94dfe",
+        "01a18de31411704a8c2d57c775259d25",
+        "01a18dcea34674aaab10cf97ed02d0c7",
+        "01a18dca8773752e9c19422538f6ce3b",
+        "01a1490a7e2c77ad907968ff6b9ae48e",
+        "01a1929127a9765eb9545075ef43f685",
+        "01a18dc5cb7a7308b34d3502a739d56c",
+        "01a18dd93cdf77ff993b5df3a31fc73b",
+        "01a18dd9876870089aec61448f41cbd4",
+        "01a192a6aa71722ebd08bc94aee52cc1",
+        "01a19620b67e762db931c3995c045968",
+        NEW_GROUP,
+        XIANYU_GROUP,
+    }
+    assert midmonth_new <= set(billing_ids)
     banpresto = next(entry for entry in billing_entries if entry.id == "01a19329f6517208831dbe5a9077520e")
     assert banpresto.buyers == ("Kris", "Mita")
     assert sum(1 for entry in billing_entries if entry.buyers is not None) == 1
