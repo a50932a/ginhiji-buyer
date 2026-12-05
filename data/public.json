@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-05 15:07",
+  "fetchedAt": "2026-12-05 15:37",
   "gbs": [
     {
       "id": "01a22d2c4e997681acc9148a2a33715f",
@@ -808,7 +808,7 @@
               "真選組外套（Bomber Jacket / Black / XS-S）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d781975198b0f2acefbc4ffb7"
             ],
@@ -816,7 +816,7 @@
               "萬事屋外套（Bomber Jacket / White / XS-S）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d83477504a564cd022c0747ca"
             ]
@@ -837,7 +837,7 @@
               "真選組外套（Bomber Jacket / Black / XL-XXL）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d781975198b0f2acefbc4ffb7"
             ]
@@ -858,7 +858,7 @@
               "真選組外套（Bomber Jacket / Black / XS-S）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d781975198b0f2acefbc4ffb7"
             ]
@@ -879,7 +879,7 @@
               "雪中萬事屋毛衣（Yorozuya Snow Day Sweater / XS-S）",
               1845,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d8c6e74abaab6c44a18f42457"
             ]
@@ -900,7 +900,7 @@
               "定春毛衣（Sadaharu Sweater / M-L）",
               1845,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d86f0722f8cf78e7df12af215"
             ]
@@ -921,7 +921,7 @@
               "真選組外套（Bomber Jacket / Black / XS-S）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d781975198b0f2acefbc4ffb7"
             ],
@@ -929,7 +929,7 @@
               "萬事屋外套（Bomber Jacket / White / M-L）",
               2516,
               1,
-              "ordered",
+              "packing",
               "",
               "01a2088d83477504a564cd022c0747ca"
             ]
@@ -2563,7 +2563,7 @@
               200,
               "2026-12-05",
               "壓克力展示箱",
-              0
+              1
             ]
           ]
         }
@@ -23362,8 +23362,14 @@
       "charge": 23099,
       "paid": 17593,
       "rem": 5506,
-      "off": 5178,
+      "off": 5378,
       "offs": [
+        [
+          "银魂坂田银时 土方十四郎 花鸟战损大立牌 全新",
+          "2026-12-05",
+          200,
+          "壓克力展示箱"
+        ],
         [
           "【包邮出】银土同人本《H·0505》合志",
           "2026-11-01",
