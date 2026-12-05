@@ -94,7 +94,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert sakamoto["cur"] == "TWD"
         item_names = {item[0] for order in sakamoto["o"] for item in order["it"]}
         assert any("坂本辰馬" in name or "辰馬色紙" in name for name in item_names)
-        assert {item[3] for order in sakamoto["o"] for item in order["it"]} == {"packing"}
+        assert {item[3] for order in sakamoto["o"] for item in order["it"]} == {"delivered"}
     if QIANSHOU_GROUP in published:
         qianshou = next(item for item in public["gbs"] if item["id"] == QIANSHOU_GROUP)
         charges = {order["b"]: order["charge"] for order in qianshou["o"]}
@@ -295,7 +295,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert charges["阿魯"] == 724
     assert group["st"] == "arrived"
     assert {item[3] for order in group["o"] if order["b"] == "草凡" for item in order["it"]} == {"completed"}
-    assert {item[3] for order in group["o"] if order["b"] == "阿魯" for item in order["it"]} == {"delivered"}
+    assert {item[3] for order in group["o"] if order["b"] == "阿魯" for item in order["it"]} == {"completed"}
     assert _banned_keys(public) == set()
     billing = json.loads((ROOT / "sync" / "billing_groups.json").read_text(encoding="utf-8"))
     billing_entries = parse_billing_include(billing["include"], allow_empty=False)
@@ -382,7 +382,7 @@ def test_published_snapshot_matches_the_allowlist():
         {
             "name": "Mita",
             "total": 597,
-            "items": [{"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 597, "note": ""}],
+            "items": [{"name": "坂田银时【拆盒确认款】、土方十四郎【拆盒确认款】", "amount": 597, "note": ""}],
         }
     ]
     assert "billingEnd" in public
@@ -391,6 +391,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert aliases.get("苒") == "苒苒"
     notes = load_offset_notes(ROOT / "sync" / "offset_notes.json")
     assert "銀土T、銀土立牌" in notes
+    assert "壓克力展示箱" in notes
     names = {buyer["n"] for buyer in public["buyers"]}
     if "苒" in names and "苒苒" in names:
         pass
