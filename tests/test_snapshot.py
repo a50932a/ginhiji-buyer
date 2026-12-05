@@ -157,7 +157,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert "萬事屋外套（Bomber Jacket / White / M-L）" in item_names
         assert "定春毛衣（Sadaharu Sweater / M-L）" in item_names
         assert "雪中萬事屋毛衣（Yorozuya Snow Day Sweater / XS-S）" in item_names
-        assert {item[3] for order in bibisama["o"] if not order["self"] for item in order["it"]} == {"ordered"}
+        assert {item[3] for order in bibisama["o"] if not order["self"] for item in order["it"]} == {"packing"}
         assert {item[3] for order in bibisama["o"] if order["self"] for item in order["it"]} == {"completed"}
         assert all(item[5] for order in bibisama["o"] for item in order["it"])
     if KABUKI_GROUP in published:
@@ -392,6 +392,7 @@ def test_published_snapshot_matches_the_allowlist():
     notes = load_offset_notes(ROOT / "sync" / "offset_notes.json")
     assert "銀土T、銀土立牌" in notes
     assert "壓克力展示箱" in notes
+    assert "銀時辰馬歪頭$500 女裝Q立$230*4=920 土方緋Q立牌$290" in notes
     names = {buyer["n"] for buyer in public["buyers"]}
     if "苒" in names and "苒苒" in names:
         pass
