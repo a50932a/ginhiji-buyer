@@ -51,6 +51,7 @@ def test_published_snapshot_matches_the_allowlist():
     GUNUMI_HIJIKATA_GROUP = "01a22231a91d77f28c9e1ea900f38cb9"
     COASTER_GROUP = "01a227ca4a4e710889ad640076581589"
     POTEPOTTE_GROUP = "01a22d2c4e997681acc9148a2a33715f"
+    KOKUHAKU_GROUP = "01a2461487a977bebeb01c8febcc5763"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -65,8 +66,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert NEW_TODAY <= allow_ids
     assert COASTER_GROUP in allow_ids
     assert POTEPOTTE_GROUP in allow_ids
-    assert len(allow_ids) == 154
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP}
+    assert KOKUHAKU_GROUP in allow_ids
+    assert len(allow_ids) == 155
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -213,6 +215,31 @@ def test_published_snapshot_matches_the_allowlist():
         assert item_names == {"【包邮出】土方隐藏款-万代potepotte银魂坐姿二弹手办"}
         assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"shipped"}
         assert all(item[5] for order in potepotte["o"] for item in order["it"])
+
+    if KOKUHAKU_GROUP in published:
+        kokuhaku = next(item for item in public["gbs"] if item["id"] == KOKUHAKU_GROUP)
+        charges = {order["b"]: order["charge"] for order in kokuhaku["o"]}
+        assert charges == {
+            "小雯": 342,
+            "Mita": 342,
+            "佐佐": 342,
+            "草凡": 342,
+            "Kris": 342,
+            "阿魯": 342,
+            "鹹魚": 342,
+            "皮卡": 342,
+            "阿蝶": 0,
+        }
+        assert kokuhaku["st"] == "closed"
+        assert kokuhaku["cur"] == "JPY"
+        assert kokuhaku["img"]
+        adie = next(order for order in kokuhaku["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in kokuhaku["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in kokuhaku["o"] for item in order["it"]}
+        assert item_names == {"告白"}
+        assert {item[3] for order in kokuhaku["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in kokuhaku["o"] for item in order["it"])
 
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
@@ -363,7 +390,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
@@ -375,16 +402,8 @@ def test_published_snapshot_matches_the_allowlist():
     assert "billingStart" in public
     assert set(public["billingStart"]) == {"items", "empty", "buyers"}
     assert public["billingStart"]["empty"] == "月初暫無款項請款"
-    assert public["billingStart"]["items"] == [
-        {"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 597, "note": "人民幣 ¥115.84"}
-    ]
-    assert public["billingStart"]["buyers"] == [
-        {
-            "name": "Mita",
-            "total": 597,
-            "items": [{"name": "坂田银时【拆盒确认款】、土方十四郎【拆盒确认款】", "amount": 597, "note": ""}],
-        }
-    ]
+    assert public["billingStart"]["items"] == []
+    assert public["billingStart"]["buyers"] == []
     assert "billingEnd" in public
     assert set(public["billingEnd"]) == {"items", "empty", "buyers"}
     aliases = load_buyer_aliases(ROOT / "sync" / "buyer_aliases.json")
