@@ -52,6 +52,7 @@ def test_published_snapshot_matches_the_allowlist():
     COASTER_GROUP = "01a227ca4a4e710889ad640076581589"
     POTEPOTTE_GROUP = "01a22d2c4e997681acc9148a2a33715f"
     KOKUHAKU_GROUP = "01a2461487a977bebeb01c8febcc5763"
+    SAKATA_PONI_GROUP = "01a25587593274e1a316dfcf9f2ecbca"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -67,8 +68,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert COASTER_GROUP in allow_ids
     assert POTEPOTTE_GROUP in allow_ids
     assert KOKUHAKU_GROUP in allow_ids
-    assert len(allow_ids) == 155
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP}
+    assert SAKATA_PONI_GROUP in allow_ids
+    assert len(allow_ids) == 156
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -241,6 +243,32 @@ def test_published_snapshot_matches_the_allowlist():
         assert {item[3] for order in kokuhaku["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in kokuhaku["o"] for item in order["it"])
 
+    if SAKATA_PONI_GROUP in published:
+        sakata = next(item for item in public["gbs"] if item["id"] == SAKATA_PONI_GROUP)
+        charges = {order["b"]: order["charge"] for order in sakata["o"]}
+        assert charges == {
+            "鹹魚": 342,
+            "拿鐵": 342,
+            "優尼": 342,
+            "Mita": 342,
+            "草凡": 342,
+            "Kris": 342,
+            "阿魯": 342,
+            "扣咩": 342,
+            "苦骸": 342,
+            "阿蝶": 0,
+        }
+        assert sakata["st"] == "closed"
+        assert sakata["cur"] == "JPY"
+        assert sakata["img"]
+        adie = next(order for order in sakata["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        assert all(not order["self"] for order in sakata["o"] if order["b"] != "阿蝶")
+        item_names = {item[0] for order in sakata["o"] for item in order["it"]}
+        assert item_names == {"坂田副長と隊士ポニ方くん"}
+        assert {item[3] for order in sakata["o"] for item in order["it"]} == {"ordered"}
+        assert all(item[5] for order in sakata["o"] for item in order["it"])
+
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
         charges = {order["b"]: order["charge"] for order in oni_a["o"]}
@@ -390,7 +418,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
