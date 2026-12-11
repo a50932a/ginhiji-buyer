@@ -438,6 +438,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert aliases.get("苒") == "苒苒"
     notes = load_offset_notes(ROOT / "sync" / "offset_notes.json")
     assert "銀土T、銀土立牌" in notes
+    assert "銀土隊服" in notes
     assert "壓克力展示箱" in notes
     assert "銀時辰馬歪頭$500 女裝Q立$230*4=920 土方緋Q立牌$290" in notes
     names = {buyer["n"] for buyer in public["buyers"]}
