@@ -53,6 +53,7 @@ def test_published_snapshot_matches_the_allowlist():
     POTEPOTTE_GROUP = "01a22d2c4e997681acc9148a2a33715f"
     KOKUHAKU_GROUP = "01a2461487a977bebeb01c8febcc5763"
     SAKATA_PONI_GROUP = "01a25587593274e1a316dfcf9f2ecbca"
+    KOKUHAKU_2_GROUP = "01a269581b7b71bea726a0fd7aa394ba"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -69,49 +70,50 @@ def test_published_snapshot_matches_the_allowlist():
     assert POTEPOTTE_GROUP in allow_ids
     assert KOKUHAKU_GROUP in allow_ids
     assert SAKATA_PONI_GROUP in allow_ids
-    assert len(allow_ids) == 156
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP}
+    assert KOKUHAKU_2_GROUP in allow_ids
+    assert len(allow_ids) == 157
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
         assert charges["Mita"] == 4146
-        assert xianyu["st"] == "closed"
+        assert xianyu["st"] == "arrived"
         assert xianyu["cur"] == "CNY"
         assert xianyu["img"]
     if CHIBAOBAO_GROUP in published:
         chibaobao = next(item for item in public["gbs"] if item["id"] == CHIBAOBAO_GROUP)
         charges = {order["b"]: order["charge"] for order in chibaobao["o"]}
-        assert charges["Mita"] == 597
-        assert chibaobao["st"] == "closed"
+        assert charges["Mita"] == 627
+        assert chibaobao["st"] == "arrived"
         assert chibaobao["cur"] == "CNY"
         self_orders = [order for order in chibaobao["o"] if order["b"] == "阿蝶"]
         assert len(self_orders) == 1 and self_orders[0]["self"]
         item_names = {item[0] for order in chibaobao["o"] for item in order["it"]}
         assert any("坂田银时" in name for name in item_names)
         assert any("土方十四郎" in name for name in item_names)
-        assert {item[3] for order in chibaobao["o"] for item in order["it"]} == {"shipped"}
+        assert {item[3] for order in chibaobao["o"] for item in order["it"]} == {"packing", "completed"}
     if SAKAMOTO_GROUP in published:
         sakamoto = next(item for item in public["gbs"] if item["id"] == SAKAMOTO_GROUP)
         charges = {order["b"]: order["charge"] for order in sakamoto["o"]}
         assert charges["苦骸"] == 50
-        assert sakamoto["st"] == "arrived"
+        assert sakamoto["st"] == "settled"
         assert sakamoto["cur"] == "TWD"
         item_names = {item[0] for order in sakamoto["o"] for item in order["it"]}
         assert any("坂本辰馬" in name or "辰馬色紙" in name for name in item_names)
-        assert {item[3] for order in sakamoto["o"] for item in order["it"]} == {"delivered"}
+        assert {item[3] for order in sakamoto["o"] for item in order["it"]} == {"completed"}
     if QIANSHOU_GROUP in published:
         qianshou = next(item for item in public["gbs"] if item["id"] == QIANSHOU_GROUP)
         charges = {order["b"]: order["charge"] for order in qianshou["o"]}
         assert charges["白米"] == 136
         assert charges["Mita"] == 136
-        assert qianshou["st"] == "closed"
+        assert qianshou["st"] == "arrived"
         assert qianshou["cur"] == "CNY"
         self_orders = [order for order in qianshou["o"] if order["b"] == "阿蝶"]
         assert len(self_orders) == 1 and self_orders[0]["self"]
         item_names = {item[0] for order in qianshou["o"] for item in order["it"]}
         assert any("坂田银时" in name for name in item_names)
         assert any("土方十四郎" in name for name in item_names)
-        assert {item[3] for order in qianshou["o"] for item in order["it"]} == {"shipped"}
+        assert {item[3] for order in qianshou["o"] for item in order["it"]} == {"packing", "completed"}
     if HEINEKORO4_GROUP in published:
         heinekoro4 = next(item for item in public["gbs"] if item["id"] == HEINEKORO4_GROUP)
         charges = {order["b"]: order["charge"] for order in heinekoro4["o"]}
@@ -139,12 +141,12 @@ def test_published_snapshot_matches_the_allowlist():
         charges = {order["b"]: order["charge"] for order in bibisama["o"]}
         assert charges == {
             "阿蝶": 0,
-            "魚魚": 5371,
-            "草凡": 1969,
-            "星星": 1969,
-            "Mita": 5371,
-            "佐佐": 2686,
-            "扣咩": 2686,
+            "魚魚": 5449,
+            "草凡": 1998,
+            "星星": 1998,
+            "Mita": 5449,
+            "佐佐": 2724,
+            "扣咩": 2724,
         }
         assert bibisama["st"] == "arrived"
         assert bibisama["cur"] == "TWD"
@@ -209,13 +211,13 @@ def test_published_snapshot_matches_the_allowlist():
         potepotte = next(item for item in public["gbs"] if item["id"] == POTEPOTTE_GROUP)
         charges = {order["b"]: order["charge"] for order in potepotte["o"]}
         assert charges == {"白米": 705}
-        assert potepotte["st"] == "closed"
+        assert potepotte["st"] == "arrived"
         assert potepotte["cur"] == "CNY"
         assert potepotte["img"]
         assert all(not order["self"] for order in potepotte["o"])
         item_names = {item[0] for order in potepotte["o"] for item in order["it"]}
         assert item_names == {"【包邮出】土方隐藏款-万代potepotte银魂坐姿二弹手办"}
-        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"shipped"}
+        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"packing"}
         assert all(item[5] for order in potepotte["o"] for item in order["it"])
 
     if KOKUHAKU_GROUP in published:
@@ -268,6 +270,18 @@ def test_published_snapshot_matches_the_allowlist():
         assert item_names == {"坂田副長と隊士ポニ方くん"}
         assert {item[3] for order in sakata["o"] for item in order["it"]} == {"ordered"}
         assert all(item[5] for order in sakata["o"] for item in order["it"])
+
+    if KOKUHAKU_2_GROUP in published:
+        kokuhaku2 = next(item for item in public["gbs"] if item["id"] == KOKUHAKU_2_GROUP)
+        charges = {order["b"]: order["charge"] for order in kokuhaku2["o"]}
+        assert charges == {"金玉": 485, "苦骸": 485, "窗窗": 485, "淑麗": 485}
+        assert kokuhaku2["st"] == "closed"
+        assert kokuhaku2["cur"] == "JPY"
+        assert kokuhaku2["img"]
+        assert all(not order["self"] for order in kokuhaku2["o"])
+        item_names = {item[0] for order in kokuhaku2["o"] for item in order["it"]}
+        assert item_names == {"告白"}
+        assert all(item[5] for order in kokuhaku2["o"] for item in order["it"])
 
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
@@ -418,7 +432,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
@@ -430,8 +444,12 @@ def test_published_snapshot_matches_the_allowlist():
     assert "billingStart" in public
     assert set(public["billingStart"]) == {"items", "empty", "buyers"}
     assert public["billingStart"]["empty"] == "月初暫無款項請款"
-    assert public["billingStart"]["items"] == []
-    assert public["billingStart"]["buyers"] == []
+    assert public["billingStart"]["items"] == [
+        {"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 30, "note": "人民幣 ¥115.84・應收 627，已收 597"}
+    ]
+    assert public["billingStart"]["buyers"] == [
+        {"name": "Mita", "total": 30, "items": [{"name": "坂田银时【拆盒确认款】、土方十四郎【拆盒确认款】", "amount": 30, "note": ""}]}
+    ]
     assert "billingEnd" in public
     assert set(public["billingEnd"]) == {"items", "empty", "buyers"}
     aliases = load_buyer_aliases(ROOT / "sync" / "buyer_aliases.json")
@@ -462,15 +480,19 @@ def test_published_snapshot_matches_the_allowlist():
         if payment[2] == "銀土T、銀土立牌"
     ]
     if caofan_offs and all(payment[3] for payment in caofan_offs):
-        assert caofan["off"] == 1365
-        assert len(caofan["offs"]) == 4
-        assert [row[1] for row in caofan["offs"]] == ["2026-11-08"] * 4
-        assert [row[0] for row in caofan["offs"]] == [
+        assert caofan["off"] == 2827
+        assert len(caofan["offs"]) == 11
+        old_offs = [row for row in caofan["offs"] if row[3] == "銀土T、銀土立牌"]
+        assert [row[1] for row in old_offs] == ["2026-11-08"] * 4
+        assert [row[0] for row in old_offs] == [
             "据え膳食わぬは【特典付】（123223416）",
             "《G·1010》银土合志",
             "ロマンチックドリーム、土方総受けアンソロジー 副長争奪戦",
             "銀土と犬イラストブック",
         ]
+        uniform_offs = [row for row in caofan["offs"] if row[3] == "銀土隊服"]
+        assert len(uniform_offs) == 7
+        assert sum(row[2] for row in uniform_offs) == 1462
 
 
 def test_page_loads_the_projection_instead_of_embedding_it():
