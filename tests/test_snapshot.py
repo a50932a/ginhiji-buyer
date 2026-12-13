@@ -54,6 +54,7 @@ def test_published_snapshot_matches_the_allowlist():
     KOKUHAKU_GROUP = "01a2461487a977bebeb01c8febcc5763"
     SAKATA_PONI_GROUP = "01a25587593274e1a316dfcf9f2ecbca"
     KOKUHAKU_2_GROUP = "01a269581b7b71bea726a0fd7aa394ba"
+    SAUVENIR_GROUP = "01a26e6a523b7659b0d062537b456363"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -71,12 +72,13 @@ def test_published_snapshot_matches_the_allowlist():
     assert KOKUHAKU_GROUP in allow_ids
     assert SAKATA_PONI_GROUP in allow_ids
     assert KOKUHAKU_2_GROUP in allow_ids
-    assert len(allow_ids) == 157
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP}
+    assert SAUVENIR_GROUP in allow_ids
+    assert len(allow_ids) == 158
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
-        assert charges["Mita"] == 4146
+        assert charges["Mita"] == 4231
         assert xianyu["st"] == "arrived"
         assert xianyu["cur"] == "CNY"
         assert xianyu["img"]
@@ -104,8 +106,8 @@ def test_published_snapshot_matches_the_allowlist():
     if QIANSHOU_GROUP in published:
         qianshou = next(item for item in public["gbs"] if item["id"] == QIANSHOU_GROUP)
         charges = {order["b"]: order["charge"] for order in qianshou["o"]}
-        assert charges["白米"] == 136
-        assert charges["Mita"] == 136
+        assert charges["白米"] == 144
+        assert charges["Mita"] == 144
         assert qianshou["st"] == "arrived"
         assert qianshou["cur"] == "CNY"
         self_orders = [order for order in qianshou["o"] if order["b"] == "阿蝶"]
@@ -210,7 +212,7 @@ def test_published_snapshot_matches_the_allowlist():
     if POTEPOTTE_GROUP in published:
         potepotte = next(item for item in public["gbs"] if item["id"] == POTEPOTTE_GROUP)
         charges = {order["b"]: order["charge"] for order in potepotte["o"]}
-        assert charges == {"白米": 705}
+        assert charges == {"白米": 719}
         assert potepotte["st"] == "arrived"
         assert potepotte["cur"] == "CNY"
         assert potepotte["img"]
@@ -282,6 +284,19 @@ def test_published_snapshot_matches_the_allowlist():
         item_names = {item[0] for order in kokuhaku2["o"] for item in order["it"]}
         assert item_names == {"告白"}
         assert all(item[5] for order in kokuhaku2["o"] for item in order["it"])
+
+    if SAUVENIR_GROUP in published:
+        sauv = next(item for item in public["gbs"] if item["id"] == SAUVENIR_GROUP)
+        charges = {order["b"]: order["charge"] for order in sauv["o"]}
+        assert charges == {"阿蝶": 0, "小芳": 1564, "佐佐": 1564, "1c": 1564, "茫狗": 1564}
+        assert sauv["st"] == "closed"
+        assert sauv["cur"] == "JPY"
+        assert sauv["img"]
+        adie = next(order for order in sauv["o"] if order["b"] == "阿蝶")
+        assert adie["self"]
+        item_names = {item[0] for order in sauv["o"] for item in order["it"]}
+        assert item_names == {"銀魂水風呂Tシャツ（FREE）"}
+        assert all(item[5] for order in sauv["o"] for item in order["it"])
 
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
@@ -432,7 +447,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
