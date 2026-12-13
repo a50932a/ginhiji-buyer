@@ -489,6 +489,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert "銀土隊服" in notes
     assert "壓克力展示箱" in notes
     assert "銀時辰馬歪頭$500 女裝Q立$230*4=920 土方緋Q立牌$290" in notes
+    assert "全家同人、官方相卡＆韓國全家相卡＆UMA新刊場販＆1/30同樂會報名費" in notes
     names = {buyer["n"] for buyer in public["buyers"]}
     if "苒" in names and "苒苒" in names:
         pass
