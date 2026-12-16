@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-16 20:09",
+  "fetchedAt": "2026-12-16 20:20",
   "gbs": [
     {
       "id": "01a2700b2e5d7035850ae71489ee057f",
@@ -2762,8 +2762,8 @@
           "fc": 23,
           "charge": 137,
           "sv": 0,
-          "paid": 0,
-          "rem": 137,
+          "paid": 137,
+          "rem": 0,
           "it": [
             [
               "たかねの花よ",
@@ -2774,7 +2774,14 @@
               "01a18dc5d280727997b29e2ffa1f7f3c"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              137,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "Mita",
@@ -3320,8 +3327,8 @@
           "fc": 33,
           "charge": 210,
           "sv": 0,
-          "paid": 0,
-          "rem": 210,
+          "paid": 210,
+          "rem": 0,
           "it": [
             [
               "アンダートーン",
@@ -3332,7 +3339,14 @@
               "01a18dd9461d746cb562a6f8956a067c"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              210,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "いさぎ",
@@ -3579,8 +3593,8 @@
           "fc": 23,
           "charge": 131,
           "sv": 0,
-          "paid": 0,
-          "rem": 131,
+          "paid": 131,
+          "rem": 0,
           "it": [
             [
               "人間万事塞翁が馬",
@@ -3591,7 +3605,14 @@
               "01a18dca9d4373fe81bac92e2b078c82"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              131,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "いさぎ",
@@ -4123,7 +4144,7 @@
       "n": "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉（123289884）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-28",
       "img": "01a18de2ddb573ed98f23a26470f15bd",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=2935055",
@@ -4143,8 +4164,8 @@
           "fc": 29,
           "charge": 450,
           "sv": 0,
-          "paid": 0,
-          "rem": 450,
+          "paid": 450,
+          "rem": 0,
           "it": [
             [
               "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉",
@@ -4163,7 +4184,14 @@
               "01a18de30307706ab8c5e1968e30e6fc"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              450,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "佐佐",
@@ -4312,8 +4340,8 @@
           "fc": 29,
           "charge": 450,
           "sv": 0,
-          "paid": 0,
-          "rem": 450,
+          "paid": 450,
+          "rem": 0,
           "it": [
             [
               "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉",
@@ -4332,7 +4360,14 @@
               "01a18de30307706ab8c5e1968e30e6fc"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              450,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "阿蝶",
@@ -4390,8 +4425,8 @@
           "fc": 23,
           "charge": 204,
           "sv": 0,
-          "paid": 0,
-          "rem": 204,
+          "paid": 204,
+          "rem": 0,
           "it": [
             [
               "三文芝居",
@@ -4402,7 +4437,14 @@
               "01a18de92c8971df9867f7375e427a67"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              204,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "Mita",
@@ -4649,7 +4691,7 @@
       "n": "Over frow",
       "src": "Melonbooks / フロマージュ",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-26",
       "img": "01a1770d46c7713a993efac8e3ff400a",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3920911",
@@ -5089,7 +5131,7 @@
       "n": "夢獄　上（123280091）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-26",
       "img": "01a18df7b0cd77deac6e15d22b6185d2",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3917383",
@@ -5348,7 +5390,7 @@
       "n": "じごく道中【特典付】（123277572）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-26",
       "img": "01a18dfa5b4170fba35d38e762ccc4c9",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3907282",
@@ -5417,7 +5459,7 @@
       "n": "かわいいあの子と××がしたい!（123267816）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-24",
       "img": "01a16e11067d7050b8e171bb6d079227",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3920835",
@@ -5710,7 +5752,7 @@
       "n": "かわいいあの子と××がしたい!（123267829）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-24",
       "img": "01a16e11067d7050b8e171bb6d079227",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3920835",
@@ -5898,7 +5940,7 @@
       "n": "とびっきりやさしく（123262035）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-23",
       "img": "01a16e1c52fd747c8562669dc025127a",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3919789",
@@ -6211,8 +6253,8 @@
           "fc": 23,
           "charge": 200,
           "sv": 0,
-          "paid": 0,
-          "rem": 200,
+          "paid": 200,
+          "rem": 0,
           "it": [
             [
               "Present Box",
@@ -6223,7 +6265,14 @@
               "01a1672db1e174799e8e620ec50df54b"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              200,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "Mita",
@@ -6691,7 +6740,7 @@
       "n": "ごびらぶパニック【特典付】",
       "src": "Melonbooks / フロマージュ",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-19",
       "img": "01a16734aeb3716daeb9c6a8f5683a6b",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3907561",
@@ -6760,7 +6809,7 @@
       "n": "鬼の虜",
       "src": "Melonbooks / フロマージュ",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-18",
       "img": "01a167368a5e748a95d32e27719f9c4d",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3907559",
@@ -7406,8 +7455,8 @@
           "fc": 38,
           "charge": 183,
           "sv": 0,
-          "paid": 0,
-          "rem": 183,
+          "paid": 183,
+          "rem": 0,
           "it": [
             [
               "ふたりっきりになりたいのッ!",
@@ -7418,7 +7467,14 @@
               "01a16733b4e37152aceb32ddf5a06e27"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              183,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "Mita",
@@ -8225,7 +8281,7 @@
       "n": "据え膳食わぬは【特典付】（123223157）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-15",
       "img": "01a1491aecfe737bac9ba236babaac67",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3901729",
@@ -8406,7 +8462,7 @@
       "n": "据え膳食わぬは【特典付】（123223259）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-15",
       "img": "01a1491aecfe737bac9ba236babaac67",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3901729",
@@ -8510,7 +8566,7 @@
       "n": "据え膳食わぬは【特典付】（123223416）",
       "src": "Melonbooks Fromagee",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-15",
       "img": "01a1491aecfe737bac9ba236babaac67",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3901729",
@@ -8606,8 +8662,8 @@
           "fc": 0,
           "charge": 127,
           "sv": 0,
-          "paid": 0,
-          "rem": 127,
+          "paid": 127,
+          "rem": 0,
           "it": [
             [
               "ロマンチックドリーム",
@@ -8618,7 +8674,14 @@
               "01a1490a82257198b14f5731698915be"
             ]
           ],
-          "pay": []
+          "pay": [
+            [
+              127,
+              "2026-12-16",
+              "收清尾款",
+              0
+            ]
+          ]
         },
         {
           "b": "Mita",
@@ -9503,7 +9566,7 @@
       "n": "銀土と犬イラストブック",
       "src": "Melonbooks / フロマージュ",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-10-03",
       "img": "01a192a9871c71ebbd5258c339938ddc",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3884216",
@@ -9981,7 +10044,7 @@
       "n": "君がそれを望むなら / イロトリドリ!",
       "src": "Melonbooks / フロマージュ",
       "cur": "JPY",
-      "st": "arrived",
+      "st": "settled",
       "dt": "2026-09-17",
       "img": "01a0b22255e7719caaa4f04ef690ed65",
       "url": "https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=3863738",
@@ -23650,8 +23713,8 @@
       "gc": 78,
       "q": 98,
       "charge": 29549,
-      "paid": 27406,
-      "rem": 2782,
+      "paid": 29048,
+      "rem": 1140,
       "off": 4457,
       "offs": [
         [
@@ -23753,58 +23816,10 @@
       ],
       "lines": [
         [
-          "ロマンチックドリーム、土方総受けアンソロジー 副長争奪戦",
-          "arrived",
-          127,
-          127
-        ],
-        [
-          "ふたりっきりになりたいのッ!",
-          "arrived",
-          183,
-          183
-        ],
-        [
           "烤噗面包工坊｜果酒合作三期＋CRUISE LOG",
           "arrived",
           608,
           44
-        ],
-        [
-          "Present Box",
-          "arrived",
-          200,
-          200
-        ],
-        [
-          "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉（123289884）",
-          "arrived",
-          450,
-          450
-        ],
-        [
-          "三文芝居（123288378）",
-          "arrived",
-          204,
-          204
-        ],
-        [
-          "人間万事塞翁が馬（123291968）",
-          "arrived",
-          131,
-          131
-        ],
-        [
-          "たかねの花よ（123296458）",
-          "arrived",
-          137,
-          137
-        ],
-        [
-          "アンダートーン（123297384）",
-          "arrived",
-          210,
-          210
         ],
         [
           "歌舞伎町年刊2.0（859448825360745）",
@@ -25117,8 +25132,8 @@
       "gc": 58,
       "q": 78,
       "charge": 18197,
-      "paid": 16851,
-      "rem": 2526,
+      "paid": 17301,
+      "rem": 2076,
       "off": 904,
       "offs": [
         [
@@ -25146,12 +25161,6 @@
           "arrived",
           787,
           43
-        ],
-        [
-          "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉（123289884）",
-          "arrived",
-          450,
-          450
         ],
         [
           "歌舞伎町年刊2.0（859448825360745）",
@@ -25272,8 +25281,8 @@
     "items": [
       {
         "name": "ふたりっきりになりたいのッ!",
-        "amount": 366,
-        "note": "日幣 ¥3,145・應收 915，已收 549"
+        "amount": 183,
+        "note": "日幣 ¥3,145・應收 915，已收 732"
       },
       {
         "name": "Present Box（123254588）",
@@ -25282,18 +25291,13 @@
       },
       {
         "name": "Present Box",
-        "amount": 400,
-        "note": "日幣 ¥6,930・應收 1,800，已收 1,400"
-      },
-      {
-        "name": "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉（123289884）",
-        "amount": 900,
-        "note": "日幣 ¥9,712・應收 2,435，已收 1,535"
+        "amount": 200,
+        "note": "日幣 ¥6,930・應收 1,800，已收 1,600"
       },
       {
         "name": "三文芝居（123288378）",
-        "amount": 408,
-        "note": "日幣 ¥7,065・應收 1,836，已收 1,428"
+        "amount": 204,
+        "note": "日幣 ¥7,065・應收 1,836，已收 1,632"
       },
       {
         "name": "人間万事塞翁が馬（123291972）",
@@ -25302,13 +25306,13 @@
       },
       {
         "name": "人間万事塞翁が馬（123291968）",
-        "amount": 393,
-        "note": "日幣 ¥4,700・應收 1,310，已收 917"
+        "amount": 262,
+        "note": "日幣 ¥4,700・應收 1,310，已收 1,048"
       },
       {
         "name": "ロマンチックドリーム、土方総受けアンソロジー 副長争奪戦",
-        "amount": 811,
-        "note": "日幣 ¥17,820・應收 4,102，已收 3,291"
+        "amount": 684,
+        "note": "日幣 ¥17,820・應收 4,102，已收 3,418"
       },
       {
         "name": "银魂坂田银时 土方十四郎 花鸟战损大立牌 全新",
@@ -25317,8 +25321,8 @@
       },
       {
         "name": "たかねの花よ（123296458）",
-        "amount": 274,
-        "note": "日幣 ¥4,455・應收 1,233，已收 959"
+        "amount": 137,
+        "note": "日幣 ¥4,455・應收 1,233，已收 1,096"
       },
       {
         "name": "アンダートーン（123297377）",
@@ -25327,8 +25331,8 @@
       },
       {
         "name": "アンダートーン（123297384）",
-        "amount": 630,
-        "note": "日幣 ¥5,390・應收 1,470，已收 840"
+        "amount": 420,
+        "note": "日幣 ¥5,390・應收 1,470，已收 1,050"
       },
       {
         "name": "COSPA 銀魂（001-261031211302）",
@@ -25381,52 +25385,6 @@
           {
             "name": "「甘党」銀時 Tシャツ XL/BLACK",
             "amount": 773,
-            "note": ""
-          }
-        ]
-      },
-      {
-        "name": "Kris",
-        "total": 1642,
-        "items": [
-          {
-            "name": "ふたりっきりになりたいのッ!",
-            "amount": 183,
-            "note": ""
-          },
-          {
-            "name": "Present Box",
-            "amount": 200,
-            "note": ""
-          },
-          {
-            "name": "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉、やっぱ好きやねん銀土2026",
-            "amount": 450,
-            "note": ""
-          },
-          {
-            "name": "三文芝居",
-            "amount": 204,
-            "note": ""
-          },
-          {
-            "name": "人間万事塞翁が馬",
-            "amount": 131,
-            "note": ""
-          },
-          {
-            "name": "ロマンチックドリーム",
-            "amount": 127,
-            "note": ""
-          },
-          {
-            "name": "たかねの花よ",
-            "amount": 137,
-            "note": ""
-          },
-          {
-            "name": "アンダートーン",
-            "amount": 210,
             "note": ""
           }
         ]
@@ -25516,17 +25474,6 @@
           {
             "name": "アンダートーン",
             "amount": 210,
-            "note": ""
-          }
-        ]
-      },
-      {
-        "name": "阿魯",
-        "total": 450,
-        "items": [
-          {
-            "name": "BITTERSWEET 夜叉ポニアオハルGraffiti〈前編〉、やっぱ好きやねん銀土2026",
-            "amount": 450,
             "note": ""
           }
         ]
