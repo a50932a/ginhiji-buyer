@@ -56,6 +56,7 @@ def test_published_snapshot_matches_the_allowlist():
     KOKUHAKU_2_GROUP = "01a269581b7b71bea726a0fd7aa394ba"
     SAUVENIR_GROUP = "01a26e6a523b7659b0d062537b456363"
     XMAS_GROUP = "01a2700b2e5d7035850ae71489ee057f"
+    MUSHI_GROUP = "01a26f80d0a2708ba6c02c429872c695"
     NEW_TODAY = {ONI_A_GROUP, ONI_B_GROUP, YUUTSU_GROUP, GUNUMI_GINTOKI_GROUP, GUNUMI_HIJIKATA_GROUP}
     allow_ids = set(allow["include"])
     assert published <= allow_ids
@@ -75,8 +76,9 @@ def test_published_snapshot_matches_the_allowlist():
     assert KOKUHAKU_2_GROUP in allow_ids
     assert SAUVENIR_GROUP in allow_ids
     assert XMAS_GROUP in allow_ids
-    assert len(allow_ids) == 159
-    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP}
+    assert MUSHI_GROUP in allow_ids
+    assert len(allow_ids) == 160
+    assert allow_ids - published <= NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -313,6 +315,18 @@ def test_published_snapshot_matches_the_allowlist():
         assert item_names == {"ぎんひじくりすます!【特典付】"}
         assert all(item[5] for order in xmas["o"] for item in order["it"])
 
+    if MUSHI_GROUP in published:
+        mushi = next(item for item in public["gbs"] if item["id"] == MUSHI_GROUP)
+        charges = {order["b"]: order["charge"] for order in mushi["o"]}
+        assert charges == {"尼吉": 1463, "白米": 1463}
+        assert mushi["st"] == "closed"
+        assert mushi["cur"] == "JPY"
+        assert mushi["img"]
+        assert all(not order["self"] for order in mushi["o"])
+        item_names = {item[0] for order in mushi["o"] for item in order["it"]}
+        assert item_names == {"銀魂蒸し風呂Tシャツ（FREE）"}
+        assert all(item[5] for order in mushi["o"] for item in order["it"])
+
     if ONI_A_GROUP in published:
         oni_a = next(item for item in public["gbs"] if item["id"] == ONI_A_GROUP)
         charges = {order["b"]: order["charge"] for order in oni_a["o"]}
@@ -392,7 +406,7 @@ def test_published_snapshot_matches_the_allowlist():
     charges = {order["b"]: order["charge"] for order in group["o"]}
     assert charges["草凡"] == 800
     assert charges["阿魯"] == 724
-    assert group["st"] == "arrived"
+    assert group["st"] == "settled"
     assert {item[3] for order in group["o"] if order["b"] == "草凡" for item in order["it"]} == {"completed"}
     assert {item[3] for order in group["o"] if order["b"] == "阿魯" for item in order["it"]} == {"completed"}
     assert _banned_keys(public) == set()
@@ -462,7 +476,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
     assert KABUKI_GROUP not in end_ids
-    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP}:
+    for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
         assert group_id not in end_ids
