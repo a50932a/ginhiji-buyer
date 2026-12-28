@@ -94,21 +94,21 @@ def test_published_snapshot_matches_the_allowlist():
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
         assert charges["Mita"] == 4231
-        assert xianyu["st"] == "arrived"
+        assert xianyu["st"] == "settled"
         assert xianyu["cur"] == "CNY"
         assert xianyu["img"]
     if CHIBAOBAO_GROUP in published:
         chibaobao = next(item for item in public["gbs"] if item["id"] == CHIBAOBAO_GROUP)
         charges = {order["b"]: order["charge"] for order in chibaobao["o"]}
         assert charges["Mita"] == 627
-        assert chibaobao["st"] == "arrived"
+        assert chibaobao["st"] == "settled"
         assert chibaobao["cur"] == "CNY"
         self_orders = [order for order in chibaobao["o"] if order["b"] == "阿蝶"]
         assert len(self_orders) == 1 and self_orders[0]["self"]
         item_names = {item[0] for order in chibaobao["o"] for item in order["it"]}
         assert any("坂田银时" in name for name in item_names)
         assert any("土方十四郎" in name for name in item_names)
-        assert {item[3] for order in chibaobao["o"] for item in order["it"]} == {"packing", "completed"}
+        assert {item[3] for order in chibaobao["o"] for item in order["it"]} == {"completed"}
     if SAKAMOTO_GROUP in published:
         sakamoto = next(item for item in public["gbs"] if item["id"] == SAKAMOTO_GROUP)
         charges = {order["b"]: order["charge"] for order in sakamoto["o"]}
@@ -130,7 +130,7 @@ def test_published_snapshot_matches_the_allowlist():
         item_names = {item[0] for order in qianshou["o"] for item in order["it"]}
         assert any("坂田银时" in name for name in item_names)
         assert any("土方十四郎" in name for name in item_names)
-        assert {item[3] for order in qianshou["o"] for item in order["it"]} == {"packing", "completed"}
+        assert {item[3] for order in qianshou["o"] for item in order["it"]} == {"completed"}
     if HEINEKORO4_GROUP in published:
         heinekoro4 = next(item for item in public["gbs"] if item["id"] == HEINEKORO4_GROUP)
         charges = {order["b"]: order["charge"] for order in heinekoro4["o"]}
@@ -187,15 +187,15 @@ def test_published_snapshot_matches_the_allowlist():
         kabuki = next(item for item in public["gbs"] if item["id"] == KABUKI_GROUP)
         charges = {order["b"]: order["charge"] for order in kabuki["o"]}
         assert charges == {
-            "白米": 412,
-            "Mita": 412,
-            "淑麗": 541,
-            "阿辰": 412,
-            "Kris": 412,
-            "阿魯": 592,
-            "小雯": 412,
-            "草凡": 592,
-            "茫狗": 412,
+            "白米": 416,
+            "Mita": 416,
+            "淑麗": 556,
+            "阿辰": 416,
+            "Kris": 416,
+            "阿魯": 606,
+            "小雯": 416,
+            "草凡": 606,
+            "茫狗": 416,
             "阿蝶": 0,
         }
         assert kabuki["st"] == "closed"
@@ -234,7 +234,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert all(not order["self"] for order in potepotte["o"])
         item_names = {item[0] for order in potepotte["o"] for item in order["it"]}
         assert item_names == {"【包邮出】土方隐藏款-万代potepotte银魂坐姿二弹手办"}
-        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"packing"}
+        assert {item[3] for order in potepotte["o"] for item in order["it"]} == {"completed"}
         assert all(item[5] for order in potepotte["o"] for item in order["it"])
 
     if KOKUHAKU_GROUP in published:
@@ -303,8 +303,8 @@ def test_published_snapshot_matches_the_allowlist():
     if SAUVENIR_GROUP in published:
         sauv = next(item for item in public["gbs"] if item["id"] == SAUVENIR_GROUP)
         charges = {order["b"]: order["charge"] for order in sauv["o"]}
-        assert charges == {"阿蝶": 0, "小芳": 1564, "佐佐": 1564, "1c": 1564, "茫狗": 1564}
-        assert sauv["st"] == "closed"
+        assert charges == {"阿蝶": 0, "小芳": 1679, "佐佐": 1679, "1c": 1679, "茫狗": 1679}
+        assert sauv["st"] == "arrived"
         assert sauv["cur"] == "JPY"
         assert sauv["img"]
         adie = next(order for order in sauv["o"] if order["b"] == "阿蝶")
@@ -483,6 +483,7 @@ def test_published_snapshot_matches_the_allowlist():
         "01a193196d5b752d87a6d8ba3e6d874b",
         "01a192996ec77608a91262c8086a0eef",
         "01a1fc9c2c6277909ddb902913e68fc5",
+        KABUKI_GROUP,
     ]
     assert set(end_ids) <= published
     assert CHIBAOBAO_GROUP not in billing_ids
@@ -502,7 +503,7 @@ def test_published_snapshot_matches_the_allowlist():
     assert BIBISAMA_GROUP not in end_ids
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
-    assert KABUKI_GROUP not in end_ids
+    assert KABUKI_GROUP in end_ids
     for group_id in NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}:
         assert group_id not in billing_ids
         assert group_id not in start_ids
