@@ -88,7 +88,15 @@ def test_published_snapshot_matches_the_allowlist():
     assert hayaku in allow_ids
     eupa = "01a2c0ce6475745a95f24415c3ba14cf"
     assert eupa in allow_ids
-    assert len(allow_ids) == 167
+    mixed = "01a2c0ea0c697310b0145dad2a2f39b5"
+    assert mixed in allow_ids
+    assert len(allow_ids) == 168
+    if mixed in published:
+        orders = next(g["o"] for g in public["gbs"] if g["id"] == mixed)
+        assert len(orders) == 11
+        assert sum(i[2] for o in orders for i in o["it"]) == 12
+        assert {o["b"] for o in orders if o["self"]} == {"阿蝶"}
+        assert sum(o["charge"] for o in orders) == 2558
     if eupa in published:
         orders = next(g["o"] for g in public["gbs"] if g["id"] == eupa)
         assert len(orders) == 8
@@ -109,7 +117,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert len(fin["o"]) == 10
         assert {o["b"] for o in fin["o"] if o["self"]} == {"阿蝶"}
         assert all(o["charge"] == (0 if o["self"] else 342) for o in fin["o"])
-    assert allow_ids - published <= {hayaku, eupa} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
+    assert allow_ids - published <= {hayaku, eupa, mixed} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
@@ -553,6 +561,7 @@ def test_published_snapshot_matches_the_allowlist():
     notes = load_offset_notes(ROOT / "sync" / "offset_notes.json")
     assert "銀土T、銀土立牌" in notes
     assert "銀土隊服" in notes
+    assert {"薩利亞晚餐錢", "抵扣婚禮紅包錢"} <= notes
     assert "壓克力展示箱" in notes
     assert "銀時辰馬歪頭$500 女裝Q立$230*4=920 土方緋Q立牌$290" in notes
     assert "全家同人、官方相卡＆韓國全家相卡＆UMA新刊場販＆1/30同樂會報名費" in notes

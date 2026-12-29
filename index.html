@@ -637,9 +637,23 @@ function sortBy(arr, [k,dir]){
 }
 
 // ---------- group list ----------
+// 同一張訂單有多款商品時，分別連到各自的商品頁。
+const melonProductIds = {
+  "01a2c0ea0c697310b0145dad2a2f39b5": {
+    "ライラ!ライラ!ライラ!": "3256980",
+    "焦点": "4019765",
+    "住処再録集": "4010211",
+    "君がそれを望むなら": "3863738",
+    "性癖詰め本!!": "4020462"
+  }
+};
+function itemTitle(groupId, name){
+  const id = melonProductIds[groupId]?.[name];
+  return /^\d+$/.test(id) ? `<a href="https://www.melonbooks.co.jp/fromagee/detail/detail.php?product_id=${id}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a>` : esc(name);
+}
 function gbDetail(g){
   const orders = g.o.slice().sort((a,b)=>a.self-b.self || a.b.localeCompare(b.b,"zh-Hant")).map(o=>{
-    const items = o.it.map(i=>`<div class="it ${i[5]?"hasth":""}">${thumb(i[5],"th",i[0])}<i style="background:${icol(i[3])}" title="${IST[i[3]]}"></i><div>${esc(i[0])} <b>×${i[2]}</b><div class="sm">${num(i[1])} ${esc(g.cur)}・${IST[i[3]]}${i[4]?`・寄件 ${esc(i[4])}`:""}</div></div></div>`).join("");
+    const items = o.it.map(i=>`<div class="it ${i[5]?"hasth":""}">${thumb(i[5],"th",i[0])}<i style="background:${icol(i[3])}" title="${IST[i[3]]}"></i><div>${itemTitle(g.id,i[0])} <b>×${i[2]}</b><div class="sm">${num(i[1])} ${esc(g.cur)}・${IST[i[3]]}${i[4]?`・寄件 ${esc(i[4])}`:""}</div></div></div>`).join("");
     const off = sum(o.pay.filter(p=>p[3]), p=>p[0]);
     const pays = o.pay.map(p=>`<div class="pay ${p[3]?"off":""}">${p[3]?'<span class="tag off" style="background:transparent;padding:0;margin-right:4px">抵扣</span>':""}${p[1]}　<b>${nt(p[0])}</b>${p[2]?`<div>${esc(p[2])}</div>`:""}</div>`).join("");
     const money = o.self ? `<div class="money faint">團主自留</div>` : `<div class="money num">
