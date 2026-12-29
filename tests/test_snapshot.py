@@ -90,7 +90,18 @@ def test_published_snapshot_matches_the_allowlist():
     assert eupa in allow_ids
     mixed = "01a2c0ea0c697310b0145dad2a2f39b5"
     assert mixed in allow_ids
-    assert len(allow_ids) == 168
+    taobao_gintama = "01a2c289831b771fa3239c6762581fcd"
+    assert taobao_gintama in allow_ids
+    assert len(allow_ids) == 169
+    if taobao_gintama in published:
+        group_t = next(g for g in public["gbs"] if g["id"] == taobao_gintama)
+        assert group_t["cur"] == "CNY" and group_t["rate"] == 5.1
+        orders_t = group_t["o"]
+        assert len(orders_t) == 11
+        assert sum(i[2] for o in orders_t for i in o["it"]) == 59
+        assert sum(i[2] for o in orders_t if o["self"] for i in o["it"]) == 9
+        assert len({i[0] for o in orders_t for i in o["it"]}) == 16
+        assert sum(o["charge"] for o in orders_t) == 6318
     if mixed in published:
         orders = next(g["o"] for g in public["gbs"] if g["id"] == mixed)
         assert len(orders) == 11
@@ -117,7 +128,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert len(fin["o"]) == 10
         assert {o["b"] for o in fin["o"] if o["self"]} == {"阿蝶"}
         assert all(o["charge"] == (0 if o["self"] else 342) for o in fin["o"])
-    assert allow_ids - published <= {hayaku, eupa, mixed} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
+    assert allow_ids - published <= {hayaku, eupa, mixed, taobao_gintama} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
