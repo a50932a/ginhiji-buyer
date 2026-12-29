@@ -27543,9 +27543,82 @@
     }
   ],
   "billingStart": {
-    "items": [],
+    "items": [
+      {
+        "name": "Bibisama 銀魂外套／毛衣（BFCM）",
+        "amount": 20342,
+        "note": ""
+      }
+    ],
     "empty": "月初暫無款項請款",
-    "buyers": []
+    "buyers": [
+      {
+        "name": "Mita",
+        "total": 5449,
+        "items": [
+          {
+            "name": "真選組外套（Bomber Jacket / Black / XS-S）、萬事屋外套（Bomber Jacket / White / XS-S）",
+            "amount": 5449,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "魚魚",
+        "total": 5449,
+        "items": [
+          {
+            "name": "真選組外套（Bomber Jacket / Black / XS-S）、萬事屋外套（Bomber Jacket / White / M-L）",
+            "amount": 5449,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "佐佐",
+        "total": 2724,
+        "items": [
+          {
+            "name": "真選組外套（Bomber Jacket / Black / XL-XXL）",
+            "amount": 2724,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "扣咩",
+        "total": 2724,
+        "items": [
+          {
+            "name": "真選組外套（Bomber Jacket / Black / XS-S）",
+            "amount": 2724,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "星星",
+        "total": 1998,
+        "items": [
+          {
+            "name": "雪中萬事屋毛衣（Yorozuya Snow Day Sweater / XS-S）",
+            "amount": 1998,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "name": "草凡",
+        "total": 1998,
+        "items": [
+          {
+            "name": "定春毛衣（Sadaharu Sweater / M-L）",
+            "amount": 1998,
+            "note": ""
+          }
+        ]
+      }
+    ]
   },
   "billing": {
     "items": [],

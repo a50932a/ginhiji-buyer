@@ -500,7 +500,7 @@ def test_published_snapshot_matches_the_allowlist():
     start_entries = parse_billing_include(start["include"], allow_empty=True)
     start_ids = [entry.id for entry in start_entries]
     assert start["empty"] == "月初暫無款項請款"
-    assert start_ids == []
+    assert start_ids == [BIBISAMA_GROUP]
     end = json.loads((ROOT / "sync" / "billing_month_end.json").read_text(encoding="utf-8"))
     end_entries = parse_billing_include(end["include"], allow_empty=False)
     end_ids = [entry.id for entry in end_entries]
@@ -527,7 +527,6 @@ def test_published_snapshot_matches_the_allowlist():
     assert HEINEKORO4_GROUP not in start_ids
     assert HEINEKORO4_GROUP not in end_ids
     assert BIBISAMA_GROUP not in billing_ids
-    assert BIBISAMA_GROUP not in start_ids
     assert BIBISAMA_GROUP not in end_ids
     assert KABUKI_GROUP not in billing_ids
     assert KABUKI_GROUP not in start_ids
@@ -544,14 +543,12 @@ def test_published_snapshot_matches_the_allowlist():
     assert "billingStart" in public
     assert set(public["billingStart"]) == {"items", "empty", "buyers"}
     assert public["billingStart"]["empty"] == "月初暫無款項請款"
-    # 月初清單已清空；同步前的公開資料仍是舊的 98K 月初，同步後應為空。
-    assert public["billingStart"]["items"] in (
-        [],
-        [{"name": "98K 银魂吃饱饱系列毛绒挂件", "amount": 30, "note": "人民幣 ¥115.84・應收 627，已收 597"}],
-    )
-    assert public["billingStart"]["buyers"] in (
-        [],
-        [{"name": "Mita", "total": 30, "items": [{"name": "坂田银时【拆盒确认款】、土方十四郎【拆盒确认款】", "amount": 30, "note": ""}]}],
+    expected = {o["b"]: o["rem"] for o in bibisama["o"] if not o["self"] and o["rem"] > 0}
+    forecast = public["billingStart"]
+    assert {b["name"]: b["total"] for b in forecast["buyers"]} == expected
+    assert len(forecast["buyers"]) == len(expected)
+    assert [(row["name"], row["amount"]) for row in forecast["items"]] == (
+        [(bibisama["n"], sum(expected.values()))] if expected else []
     )
     assert bool(public["billingStart"]["items"]) == bool(public["billingStart"]["buyers"])
     assert "billingEnd" in public
