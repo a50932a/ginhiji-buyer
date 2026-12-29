@@ -86,7 +86,14 @@ def test_published_snapshot_matches_the_allowlist():
     assert kusuri.keys() <= allow_ids
     hayaku = "01a2c0b1bd4573dab5e1f45550b69a9f"
     assert hayaku in allow_ids
-    assert len(allow_ids) == 166
+    eupa = "01a2c0ce6475745a95f24415c3ba14cf"
+    assert eupa in allow_ids
+    assert len(allow_ids) == 167
+    if eupa in published:
+        orders = next(g["o"] for g in public["gbs"] if g["id"] == eupa)
+        assert len(orders) == 8
+        assert {o["b"] for o in orders if o["self"]} == {"阿蝶"}
+        assert all(o["charge"] == (0 if o["self"] else 245) for o in orders)
     if hayaku in published:
         orders = next(g["o"] for g in public["gbs"] if g["id"] == hayaku)
         assert len(orders) == 4
@@ -102,7 +109,7 @@ def test_published_snapshot_matches_the_allowlist():
         assert len(fin["o"]) == 10
         assert {o["b"] for o in fin["o"] if o["self"]} == {"阿蝶"}
         assert all(o["charge"] == (0 if o["self"] else 342) for o in fin["o"])
-    assert allow_ids - published <= {hayaku} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
+    assert allow_ids - published <= {hayaku, eupa} | set(kusuri) | NEW_TODAY | {COASTER_GROUP, POTEPOTTE_GROUP, KOKUHAKU_GROUP, SAKATA_PONI_GROUP, KOKUHAKU_2_GROUP, SAUVENIR_GROUP, XMAS_GROUP, MUSHI_GROUP, SUMIKA_GROUP, FIN_GROUP}
     if XIANYU_GROUP in published:
         xianyu = next(item for item in public["gbs"] if item["id"] == XIANYU_GROUP)
         charges = {order["b"]: order["charge"] for order in xianyu["o"]}
