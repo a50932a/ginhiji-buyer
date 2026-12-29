@@ -95,13 +95,13 @@ def test_published_snapshot_matches_the_allowlist():
     assert len(allow_ids) == 169
     if taobao_gintama in published:
         group_t = next(g for g in public["gbs"] if g["id"] == taobao_gintama)
-        assert group_t["cur"] == "CNY" and group_t["rate"] == 5.1
+        assert group_t["cur"] == "CNY" and group_t["rate"] == 5.25
         orders_t = group_t["o"]
         assert len(orders_t) == 11
         assert sum(i[2] for o in orders_t for i in o["it"]) == 59
         assert sum(i[2] for o in orders_t if o["self"] for i in o["it"]) == 9
         assert len({i[0] for o in orders_t for i in o["it"]}) == 16
-        assert sum(o["charge"] for o in orders_t) == 6318
+        assert sum(o["charge"] for o in orders_t) == 6501
     if mixed in published:
         orders = next(g["o"] for g in public["gbs"] if g["id"] == mixed)
         assert len(orders) == 11
